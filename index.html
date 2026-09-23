@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padlock</title>
+  <meta name="description" content="Padlock ofrece soluciones tecnológicas y financieras para empresas: gestión de dispositivos, licencias de bloqueo, creación de financieras, cartera, pagos y motor de decisión.">
+
+  <link rel="icon" type="image/svg+xml" href="imgs/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="css/styles.css?v=56">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ===== Navbar ===== -->
+  <header class="site-navbar" id="siteNavbar">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="#inicio">
+          <img src="imgs/logo_padlock.webp" alt="logo">
+        </a>
+
+        <div class="d-none d-lg-flex navbar-links-wrap">
+          <ul class="navbar-links">
+            <li><a href="#inicio" class="nav-link-custom active">Inicio</a></li>
+            <li><a href="#servicios" class="nav-link-custom">Servicios</a></li>
+            <li><a href="#aliados" class="nav-link-custom">Aliados</a></li>
+            <li><a href="#contacto" class="nav-link-custom">Contacto</a></li>
+            <li><a href="nosotros.html" class="nav-link-custom" target="_blank" rel="noopener">Quienes somos</a></li>
+          </ul>
+          <a href="#contacto" class="btn btn-cta btn-cta--sm">Solicitar información</a>
+        </div>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteNav"
+          aria-controls="siteNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== Menú móvil (offcanvas) =====
+       Fuera del <header>: el header usa backdrop-filter, que crea un
+       containing block para descendientes position:fixed y rompe el
+       posicionamiento del offcanvas si queda anidado dentro. -->
+  <div class="offcanvas offcanvas-end site-menu" tabindex="-1" id="siteNav" aria-labelledby="siteNavLabel">
+    <div class="site-menu__header">
+      <a class="navbar-brand" href="#inicio" id="siteNavLabel">
+        <img src="imgs/logo_padlock.webp" alt="">
+      </a>
+      <button type="button" class="site-menu__close" data-bs-dismiss="offcanvas" aria-label="Cerrar menú">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <ul class="site-menu__list list-unstyled">
+      <li><a href="#inicio" class="site-menu__item"><i class="bi bi-house"></i>Inicio</a></li>
+      <li><a href="#nosotros" class="site-menu__item"><i class="bi bi-people"></i>Sobre nosotros</a></li>
+      <li><a href="#servicios" class="site-menu__item"><i class="bi bi-grid"></i>Servicios</a></li>
+      <li><a href="#aliados" class="site-menu__item"><i class="bi bi-building"></i>Aliados</a></li>
+      <li><a href="#contacto" class="site-menu__item"><i class="bi bi-envelope"></i>Contacto</a></li>
+    </ul>
+
+    <a href="#contacto" class="btn btn-cta w-100 mt-3">Solicitar información</a>
+  </div>
+
+  <main id="main">
+
+    <!-- ===== Hero (carrusel) ===== -->
+    <section id="inicio" class="hero">
+      <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="6000">
+
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <div class="hero-slide">
+              <div class="hero-slide__media">
+                <picture>
+                  <source media="(min-width: 576px)" srcset="imgs/banner_paynix.webp">
+                  <img src="imgs/banner_paynix_mobile.webp" alt="" loading="eager">
+                </picture>
+                <div class="hero-slide__tint"></div>
+              </div>
+              <div class="hero-slide__overlay"></div>
+              <div class="container hero-slide__content">
+                <div class="hero-slide__logo">
+                  <img src="imgs/logo_paynix.webp" alt="Paynix">
+                </div>
+                <h1>Tu pasarela de pagos, hecha a la medida de tu empresa</h1>
+                <p class="hero-slide__lead">
+                  Paynix es la pasarela de pagos de Padlock: recibe, procesa y concilia los pagos de tu
+                  empresa de forma segura, totalmente personalizada a tu operación.
+                </p>
+                <div class="hero-slide__actions">
+                  <a href="paynix.html" class="btn btn-cta" target="_blank" rel="noopener">Conocer Paynix</a>
+                  <a href="https://wa.me/573186508518?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20Padlock." class="btn btn-cta-outline" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Hablar con un asesor</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="hero-slide">
+              <div class="hero-slide__media">
+                <picture>
+                  <source media="(min-width: 576px)" srcset="imgs/banner_ares.webp">
+                  <img src="imgs/banner_ares_mobile.webp" alt="" loading="lazy">
+                </picture>
+                <div class="hero-slide__tint"></div>
+              </div>
+              <div class="hero-slide__overlay"></div>
+              <div class="container hero-slide__content">
+                <div class="hero-slide__logo">
+                  <img src="imgs/logo_ares.webp" alt="Ares">
+                </div>
+                <h1>Toda la gestión de crédito de tu empresa, en un solo lugar</h1>
+                <p class="hero-slide__lead">
+                  Ares centraliza la creación de clientes, solicitudes, seguimiento de créditos,
+                  amortización y cálculo de crédito, dándole a tu equipo control total sobre cada
+                  etapa del proceso.
+                </p>
+                <div class="hero-slide__actions">
+                  <a href="#servicios" class="btn btn-cta">Conocer Ares</a>
+                  <a href="https://wa.me/573186508518?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20Padlock." class="btn btn-cta-outline" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Hablar con un asesor</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="hero-slide">
+              <div class="hero-slide__media">
+                <picture>
+                  <source media="(min-width: 576px)" srcset="imgs/banner_padlock_1.webp">
+                  <img src="imgs/banner_padlock_mobile.webp" alt="" loading="lazy">
+                </picture>
+                <div class="hero-slide__tint"></div>
+              </div>
+              <div class="hero-slide__overlay"></div>
+              <div class="container hero-slide__content">
+                <div class="hero-slide__logo">
+                  <img src="imgs/logo_padlock_blanco.webp" alt="Padlock">
+                </div>
+                <h1>La empresa detrás de la tecnología que impulsa tu negocio</h1>
+                <p class="hero-slide__lead">
+                  Padlock desarrolla y respalda Paynix, Ares y nuestras soluciones de gestión de
+                  dispositivos, uniendo tecnología y finanzas en un mismo ecosistema para tu empresa.
+                </p>
+                <div class="hero-slide__actions">
+                  <a href="nosotros.html" class="btn btn-cta" target="_blank" rel="noopener">Conocer Padlock</a>
+                  <a href="https://wa.me/573186508518?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20Padlock." class="btn btn-cta-outline" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Hablar con un asesor</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+          <span class="hero-arrow"><i class="bi bi-chevron-left"></i></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+          <span class="hero-arrow"><i class="bi bi-chevron-right"></i></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+
+        <div class="carousel-indicators hero-indicators">
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Sobre nosotros ===== -->
+    <section id="nosotros" class="section-block">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+
+          <div class="col-lg-6">
+            <div class="about-media">
+              <div class="about-media__image" aria-label="Imagen: equipo Padlock">
+                <img src="imgs/img2_padlock.webp" alt="">
+              </div>
+              <div class="about-media__badge">
+                <i class="bi bi-award"></i>
+                <div>
+                  <strong>Tecnología propia</strong>
+                  <span>Diseñada para las mejores empresas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 reveal" data-reveal-delay="120">
+            <p class="eyebrow">Sobre nosotros</p>
+            <h2 class="section-title">Somos el aliado tecnológico y financiero de tu empresa</h2>
+            <p>
+              En Padlock desarrollamos soluciones tecnológicas y financieras pensadas para empresas
+              que buscan crecer con mayor control, seguridad y eficiencia. Ayudamos a nuestros clientes
+              a administrar sus dispositivos y a construir su propia estructura financiera, sin depender
+              de múltiples proveedores.
+            </p>
+
+            <div class="about-highlights">
+              <div class="about-highlight">
+                <i class="bi bi-cpu"></i>
+                <span>Plataforma propia</span>
+              </div>
+              <div class="about-highlight">
+                <i class="bi bi-shield-check"></i>
+                <span>Seguridad empresarial</span>
+              </div>
+              <div class="about-highlight">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>Enfoque en crecimiento</span>
+              </div>
+            </div>
+
+            <a href="nosotros.html" class="btn btn-cta-outline mt-4" target="_blank" rel="noopener">
+              Conócenos <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Servicios ===== -->
+    <section id="servicios" class="section-block section-block--muted">
+      <div class="container">
+        <div class="section-heading-block reveal">
+          <p class="eyebrow">Lo que hacemos</p>
+          <h2 class="section-title">Soluciones tecnológicas y financieras para tu empresa</h2>
+          <p class="section-lead">
+            Combinamos herramientas de gestión de dispositivos con soluciones financieras a la medida,
+            para que tu empresa opere de forma más inteligente.
+          </p>
+        </div>
+      </div>
+
+      <div class="container services-carousel-wrap reveal">
+        <div class="services-carousel" id="servicesCarousel" tabindex="0" aria-label="Carrusel de servicios">
+
+          <article class="service-card">
+            <div class="service-card__media">
+              <div class="service-card__image">
+                <img src="imgs/card_datapadlock.webp" alt="Gestión de dispositivos">
+              </div>
+              <div class="service-card__icon"><i class="bi bi-phone"></i></div>
+            </div>
+            <h3>Gestión de dispositivos</h3>
+            <p>Administra de forma individual o masiva equipos Android, iOS y Google TV desde una sola plataforma.</p>
+            <a href="#" class="service-card__cta" title="Página en construcción" target="_blank" rel="noopener">Conocer más <i class="bi bi-arrow-right"></i></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__media">
+              <div class="service-card__image">
+                <img src="imgs/card_paynix.webp" alt="Pasarela de Paagos">
+              </div>
+              <div class="service-card__icon"><i class="bi bi-credit-card"></i></div>
+            </div>
+            <h3>Pasarela de pagos</h3>
+            <p>Recibe y gestiona pagos de forma segura, integrada directamente a tu operación financiera.</p>
+            <a href="#" class="service-card__cta" title="Página en construcción" target="_blank" rel="noopener">Conocer más <i class="bi bi-arrow-right"></i></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__media">
+              <div class="service-card__image">
+                <img src="imgs/card_licencias.webp" alt="Licencias de bloqueo">
+              </div>
+              <div class="service-card__icon"><i class="bi bi-shield-lock"></i></div>
+            </div>
+            <h3>Licencias de bloqueo y desbloqueo</h3>
+            <p>Bloquea y desbloquea dispositivos de forma remota y segura, protegiendo tu inventario de equipos.</p>
+            <a href="#" class="service-card__cta" title="Página en construcción" target="_blank" rel="noopener">Conocer más <i class="bi bi-arrow-right"></i></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__media">
+              <div class="service-card__image placeholder-block" role="img" aria-label="Imagen — Creación de financieras">
+                <i class="bi bi-image"></i>
+              </div>
+              <div class="service-card__icon"><i class="bi bi-bank"></i></div>
+            </div>
+            <h3>Creación de financieras</h3>
+            <p>Estructura tu propia financiera desde cero, con procesos y herramientas listas para operar.</p>
+            <a href="#" class="service-card__cta" title="Página en construcción" target="_blank" rel="noopener">Conocer más <i class="bi bi-arrow-right"></i></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__media">
+              <div class="service-card__image placeholder-block" role="img" aria-label="Imagen — Administración de cartera">
+                <i class="bi bi-image"></i>
+              </div>
+              <div class="service-card__icon"><i class="bi bi-wallet2"></i></div>
+            </div>
+            <h3>Administración de cartera</h3>
+            <p>Controla y da seguimiento a tu cartera de créditos con visibilidad total en tiempo real.</p>
+            <a href="#" class="service-card__cta" title="Página en construcción" target="_blank" rel="noopener">Conocer más <i class="bi bi-arrow-right"></i></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__media">
+              <div class="service-card__image placeholder-block" role="img" aria-label="Imagen — Motor de decisión">
+                <i class="bi bi-image"></i>
+              </div>
+              <div class="service-card__icon"><i class="bi bi-cpu"></i></div>
+            </div>
+            <h3>Motor de decisión</h3>
+            <p>Automatiza la aprobación de créditos con reglas y modelos de decisión configurables.</p>
+            <a href="#" class="service-card__cta" title="Página en construcción" target="_blank" rel="noopener">Conocer más <i class="bi bi-arrow-right"></i></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__media">
+              <div class="service-card__image placeholder-block" role="img" aria-label="Imagen — Consulta central de riesgo">
+                <i class="bi bi-image"></i>
+              </div>
+              <div class="service-card__icon"><i class="bi bi-clipboard-data"></i></div>
+            </div>
+            <h3>Consulta central de riesgo</h3>
+            <p>Accede a información centralizada para evaluar el riesgo de tus clientes antes de decidir.</p>
+            <a href="#" class="service-card__cta" title="Página en construcción" target="_blank" rel="noopener">Conocer más <i class="bi bi-arrow-right"></i></a>
+          </article>
+
+        </div>
+
+        <div class="services-carousel-controls">
+          <button type="button" class="arrow-btn" id="servicesPrev" aria-label="Servicios anteriores">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <button type="button" class="arrow-btn" id="servicesNext" aria-label="Servicios siguientes">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="text-center reveal">
+        <a href="servicios.html" class="btn btn-cta btn-cta--lg" target="_blank" rel="noopener">
+          Ver más servicios <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Aliados ===== -->
+    <section id="aliados" class="section-block">
+      <div class="container">
+        <div class="partners-panel reveal">
+          <ul class="partners-panel__logos">
+            <li class="partner-logo"><img src="imgs/aliado_renting.webp" alt="Renting Cel"></li>
+            <li class="partner-logo"><img src="imgs/aliado_recomodo.webp" alt="Recomodo"></li>
+            <li class="partner-logo"><img src="imgs/aliado_ome.webp" alt="Ome Créditos"></li>
+            <li class="partner-logo"><img src="imgs/aliado_supercreditos.webp" alt="Súpercréditos"></li>
+            <li class="partner-logo"><img src="imgs/aliado_unotuno.webp" alt="Uno+1 Inversiones"></li>
+
+            <li class="partner-logo"><img src="imgs/aliado_renting.webp" alt="Renting Cel"></li>
+            <li class="partner-logo"><img src="imgs/aliado_recomodo.webp" alt="Recomodo"></li>
+            <li class="partner-logo"><img src="imgs/aliado_ome.webp" alt="Ome Créditos"></li>
+          </ul>
+
+          <p class="eyebrow">Aliados estratégicos</p>
+          <h2 class="section-title">Respaldados por empresas que confían en nosotros</h2>
+          <p class="section-lead mx-auto">
+            Trabajamos junto a aliados tecnológicos y financieros que fortalecen cada solución que
+            entregamos, aportando experiencia y respaldo a cada proyecto.
+          </p>
+
+          <a href="#" class="btn btn-cta-outline" title="Página en construcción" target="_blank" rel="noopener">
+            Más información <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Beneficios ===== -->
+    <section id="beneficios" class="section-block section-block--muted">
+      <div class="container">
+        <div class="section-heading-block reveal">
+          <p class="eyebrow">¿Por qué Padlock?</p>
+          <h2 class="section-title">Beneficios de contar con Padlock</h2>
+          <p class="section-lead">
+            Diseñamos cada solución para generar impacto real en la operación diaria de tu empresa. <br> Gestión, protección y administración de dispositivos, procesos y servicios financieros, en un solo lugar.
+          </p>
+        </div>
+
+        <div class="benefit-featured reveal">
+          <div class="benefit-featured__icon"><i class="bi bi-speedometer2"></i></div>
+          <div class="benefit-featured__text">
+            <h3>Gestión eficiente</h3>
+            <p>Facilita la administración y el control de dispositivos y procesos financieros desde una sola plataforma, con información clara y en tiempo real.</p>
+          </div>
+          <div class="benefit-featured__number">01</div>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-tile reveal" data-reveal-delay="0">
+            <span class="benefit-tile__number">02</span>
+            <div class="benefit-tile__icon"><i class="bi bi-gear-wide-connected"></i></div>
+            <h3>Automatización</h3>
+            <p>Optimiza tus operaciones y automatiza tareas para reducir tiempos, minimizar errores y aumentar la productividad.</p>
+          </div>
+          <div class="benefit-tile reveal" data-reveal-delay="80">
+            <span class="benefit-tile__number">03</span>
+            <div class="benefit-tile__icon"><i class="bi bi-shield-check"></i></div>
+            <h3>Seguridad</h3>
+            <p>Mantén un mayor control sobre tus dispositivos y operaciones con herramientas diseñadas para brindar seguridad y confianza.</p>
+          </div>
+          <div class="benefit-tile reveal" data-reveal-delay="160">
+            <span class="benefit-tile__number">04</span>
+            <div class="benefit-tile__icon"><i class="bi bi-bank2"></i></div>
+            <h3>Soluciones financieras</h3>
+            <p>Herramientas para crear y gestionar tu propia estructura financiera con soluciones adaptadas a las necesidades de tu empresa.</p>
+          </div>
+          <div class="benefit-tile reveal" data-reveal-delay="0">
+            <span class="benefit-tile__number">05</span>
+            <div class="benefit-tile__icon"><i class="bi bi-graph-up-arrow"></i></div>
+            <h3>Escalabilidad</h3>
+            <p>Implementa herramientas flexibles que se adaptan a las nuevas necesidades y al crecimiento de tu operación.</p>
+          </div>
+          <div class="benefit-tile reveal" data-reveal-delay="80">
+            <span class="benefit-tile__number">06</span>
+            <div class="benefit-tile__icon"><i class="bi bi-people"></i></div>
+            <h3>Acompañamiento</h3>
+            <p>Soporte y asesoría experta durante toda la implementación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA final — Adquiere nuestros servicios ===== -->
+    <section id="contacto" class="cta-final">
+      <div class="cta-final__pattern" aria-hidden="true"></div>
+      <div class="container">
+        <div class="row gy-5 gx-5 align-items-center">
+
+          <div class="col-lg-5 reveal">
+            <p class="eyebrow eyebrow--on-dark">Contáctanos</p>
+            <h2 class="cta-final__title">¿Listo para llevar estas soluciones a tu empresa?</h2>
+            <p class="cta-final__text">
+              Cuéntanos sobre tu empresa y el reto que quieres resolver. Un asesor de Padlock se
+              pondrá en contacto contigo para mostrarte la solución adecuada.
+            </p>
+            <ul class="cta-final__points">
+              <li><i class="bi bi-check-circle-fill"></i>Asesoría sin costo</li>
+              <li><i class="bi bi-check-circle-fill"></i>Respuesta en menos de 24 horas</li>
+              <li><i class="bi bi-check-circle-fill"></i>Soluciones a la medida de tu empresa</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7 reveal" data-reveal-delay="120">
+            <div class="lead-form-card">
+              <form id="leadForm" class="row g-3 needs-validation" novalidate>
+                <div class="col-md-6">
+                  <label for="leadName" class="form-label">Nombre completo</label>
+                  <input type="text" class="form-control" id="leadName" required>
+                  <div class="invalid-feedback">Ingresa tu nombre completo.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="leadCompany" class="form-label">Empresa</label>
+                  <input type="text" class="form-control" id="leadCompany" required>
+                  <div class="invalid-feedback">Ingresa el nombre de tu empresa.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="leadEmail" class="form-label">Correo electrónico</label>
+                  <input type="email" class="form-control" id="leadEmail" required>
+                  <div class="invalid-feedback">Ingresa un correo electrónico válido.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="leadPhone" class="form-label">Teléfono</label>
+                  <input type="tel" class="form-control" id="leadPhone" pattern="[0-9+\s]{7,15}" required>
+                  <div class="invalid-feedback">Ingresa un teléfono válido.</div>
+                </div>
+                <div class="col-12">
+                  <label for="leadService" class="form-label">Servicio de interés</label>
+                  <select class="form-select" id="leadService" required>
+                    <option value="" selected disabled>Selecciona un servicio</option>
+                    <option>Gestión de dispositivos</option>
+                    <option>Licencias de bloqueo y desbloqueo</option>
+                    <option>Creación de financieras</option>
+                    <option>Administración de cartera</option>
+                    <option>Pasarela de pagos</option>
+                    <option>Motor de decisión</option>
+                    <option>Consulta central de riesgo</option>
+                    <option>Otro / no estoy seguro</option>
+                  </select>
+                  <div class="invalid-feedback">Selecciona un servicio de interés.</div>
+                </div>
+                <div class="col-12">
+                  <label for="leadMessage" class="form-label">Mensaje</label>
+                  <textarea class="form-control" id="leadMessage" rows="3" placeholder="Cuéntanos brevemente qué necesita tu empresa"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-cta w-100 btn-cta--lg">
+                    Envíar información <i class="bi bi-send"></i>
+                  </button>
+                </div>
+                <div class="col-12">
+                  <p class="lead-form-success d-none" id="leadFormSuccess" role="status">
+                    <i class="bi bi-check-circle-fill"></i>
+                    ¡Gracias! Hemos recibido tu solicitud y un asesor se pondrá en contacto pronto.
+                  </p>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-5">
+
+        <div class="col-lg-4">
+          <a class="navbar-brand navbar-brand--footer" href="#inicio">
+            <img src="imgs/logo_padlock_blanco.webp" alt="logo_padlock_blanco">
+          </a>
+          <p class="footer-about">
+            Tecnología y soluciones financieras para empresas que buscan crecer con más control,
+            seguridad y eficiencia.
+          </p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/share/1aCfFuRcXZ/?mibextid=wwXIfr" class="footer-social__icon" aria-label="Síguenos en Facebook" title="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/padlock_sw/" class="footer-social__icon" aria-label="Síguenos en Instagram" title="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.tiktok.com/@padlock_sw?is_from_webapp=1&sender_device=pc" class="footer-social__icon" aria-label="Síguenos en Tik Tok" title="Tik Tok" target="_blank" rel="noopener"><i class="bi bi-tiktok"></i></a>
+            <a href="#" class="footer-social__icon" aria-label="Síguenos en Youtube" title="Página en construcción" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h3 class="footer-heading">Navegación</h3>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Sobre nosotros</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#aliados">Aliados</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h3 class="footer-heading">Servicios</h3>
+          <ul class="footer-links">
+            <li><a href="#servicios">Gestión de dispositivos</a></li>
+            <li><a href="#servicios">Creación de financieras</a></li>
+            <li><a href="#servicios">Administración de cartera</a></li>
+            <li><a href="#servicios">Pasarela de pagos</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h3 class="footer-heading">Información</h3>
+          <ul class="footer-links">
+            <li><a href="#nosotros">Sobre nosotros</a></li>
+            <li><a href="#" title="Página en construcción" target="_blank" rel="noopener">Preguntas frecuentes</a></li>
+            <li><a href="#" title="Página en construcción" target="_blank" rel="noopener">Política de privacidad</a></li>
+            <li><a href="#" title="Página en construcción" target="_blank" rel="noopener">Términos y condiciones</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h3 class="footer-heading">Contacto</h3>
+          <ul class="footer-links footer-links--contact">
+            <li class="align-items-center"><i class="bi bi-envelope"></i><a href="mailto:contacto@padlock.com.co" target="_blank" rel="noopener">contacto@padlock.com.co</a></li>
+            <li class="align-items-center"><i class="bi bi-whatsapp"></i><a href="https://wa.me/573186508518" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li class="align-items-center"><i class="bi bi-clock"></i><span>Lun. a vie. — 8:00 a.m. a 6:00 p.m.</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear">2026</span> Todos los derechos reservados.</p>
+        <p class="footer-bottom__note">Un producto de Padlock S.A.S</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js?v=2"></script>
+</body>
+</html>

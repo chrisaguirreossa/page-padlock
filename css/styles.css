@@ -1,0 +1,2157 @@
+/* =========================================================
+   Padlock — Landing page corporativa
+   Bootstrap 5 se usa como base (grid, navbar, carousel, forms);
+   este archivo define el sistema visual de marca (paleta,
+   tipografía, componentes, animaciones) sobre esa base.
+   ========================================================= */
+
+:root {
+  /* Paleta de marca */
+  --color-primary: #003764;
+  --color-primary-mid: #0064A8;
+  --color-accent: #07ACED;
+  --color-accent-light: #E7F6FD;
+  --color-dark: #011E49;
+  --color-ink: #0F2138;
+  --color-verified: #1E7A3E;
+
+  /* Neutros — con un ligero sesgo "acero" hacia el azul de marca,
+     en vez de grises neutros genéricos */
+  --color-text: #3A3A3A;
+  --color-text-muted: #56697C;
+  --color-bg-muted: #F3F6F9;
+  --color-border: #DCE3EA;
+  --color-white: #FFFFFF;
+
+  /* Placeholders de imágenes / logos aún no entregados */
+  --color-placeholder-bg: #D9D9D9;
+  --color-placeholder-bg-soft: #E7E9EC;
+  --color-placeholder-border: #B9BEC4;
+  --color-placeholder-text: #6B7280;
+
+  --font-base: 'Poppins', system-ui, sans-serif;
+
+  --fs-h1: 2.75rem;
+  --fs-h2: 2.25rem;
+  --fs-lead: 1.125rem;
+
+  /* Esquinas más cerradas: buscan una lectura más institucional/segura
+     que el look "pill" redondeado de una app de consumo */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.85rem;
+  --radius-lg: 1.1rem;
+  --radius-btn: 0.65rem;
+  --radius-pill: 999px;
+
+  /* Sombras más cortas y densas: sensación de peso/solidez en vez
+     de la sombra difusa y "flotante" típica de SaaS */
+  --shadow-sm: 0 3px 10px rgba(4, 15, 28, 0.12);
+  --shadow-md: 0 10px 24px rgba(4, 15, 28, 0.18);
+  --shadow-lg: 0 18px 36px rgba(4, 15, 28, 0.24);
+
+  --section-padding-y: 5.5rem;
+  --navbar-height: 84px;
+
+  /* Alinear el sistema de color de Bootstrap con la marca */
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 0, 55, 100;
+  --bs-body-font-family: var(--font-base);
+  --bs-link-color: var(--color-primary-mid);
+  --bs-link-hover-color: var(--color-accent);
+}
+
+/* ============ Base ============ */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-height);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-base);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100vw;
+  /* El navbar es fixed (ver .site-navbar): este padding le hace
+     espacio para que el contenido no empiece debajo de él. */
+  padding-top: var(--navbar-height);
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 2000;
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+img, .placeholder-block { max-width: 100%; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-base);
+  color: var(--color-ink);
+  font-weight: 700;
+  margin: 0;
+}
+
+a { text-decoration: none; }
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* ============ Utilidades de sección ============ */
+.section-block {
+  padding-block: var(--section-padding-y);
+}
+
+.section-block--muted {
+  background-color: var(--color-bg-muted);
+}
+
+.section-heading-block {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary-mid);
+  margin-bottom: 0.85rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  display: inline-block;
+}
+
+.eyebrow--on-dark {
+  color: var(--color-accent);
+}
+
+.section-title {
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.1rem;
+}
+
+.section-lead {
+  font-size: var(--fs-lead);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  max-width: 62ch;
+}
+
+.section-text {
+  font-size: 1rem;
+  color: var(--color-text);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+/* ============ Animación de aparición al hacer scroll ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.is-visible {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ============ Botones ============ */
+.btn-cta,
+.btn-cta-outline {
+  font-family: var(--font-base);
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: var(--radius-btn);
+  padding: 0.8rem 1.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  border: 1.5px solid transparent;
+  white-space: nowrap;
+}
+
+.btn-cta {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-cta:hover,
+.btn-cta:focus-visible {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-cta-outline {
+  background-color: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+.btn-cta-outline:hover,
+.btn-cta-outline:focus-visible {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.btn-cta--sm {
+  padding: 0.55rem 1.3rem;
+  font-size: 0.9rem;
+}
+
+.btn-cta--lg {
+  padding: 1rem 2.5rem;
+  font-size: 1.05rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* ============ Navbar ============ */
+.site-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+  min-height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+}
+
+.site-navbar.is-scrolled {
+  box-shadow: var(--shadow-sm);
+  background-color: rgba(255, 255, 255, 0.98);
+}
+
+.site-navbar .navbar {
+  width: 100%;
+  padding-block: 0.6rem;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-base);
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--color-ink) !important;
+}
+
+.navbar-brand i {
+  color: var(--color-accent);
+  font-size: 1.5rem;
+}
+
+.navbar-brand img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.navbar-links-wrap {
+  align-items: center;
+  gap: 2.25rem;
+  margin-left: auto;
+  margin-right: 1.75rem;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link-custom {
+  position: relative;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  padding-block: 0.4rem;
+}
+
+.nav-link-custom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  transition: width 0.2s ease;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
+  color: var(--color-primary);
+}
+
+.nav-link-custom:hover::after,
+.nav-link-custom.active::after {
+  width: 100%;
+}
+
+.navbar-toggler {
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 1.4rem;
+  color: var(--color-primary);
+  padding: 0.35rem 0.65rem;
+  line-height: 1;
+  background: none;
+}
+
+.navbar-toggler:focus { box-shadow: none; }
+
+/* ============ Menú móvil (offcanvas) ============ */
+.offcanvas-backdrop {
+  --bs-backdrop-bg: var(--color-ink);
+  --bs-backdrop-opacity: 0.55;
+}
+
+.site-menu.offcanvas {
+  --bs-offcanvas-width: min(88vw, 360px);
+  border: none;
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.site-menu__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-menu__close {
+  background: none;
+  border: none;
+  font-size: 1.15rem;
+  color: var(--color-text);
+  padding: 0.25rem;
+  line-height: 1;
+}
+
+.site-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.site-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-base);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: none;
+  padding: 0.85rem 0.9rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-menu__item i {
+  font-size: 1.1rem;
+  color: var(--color-primary-mid);
+  width: 22px;
+}
+
+.site-menu__item:hover,
+.site-menu__item:focus-visible {
+  background-color: var(--color-accent-light);
+  color: var(--color-primary);
+}
+
+/* ============ Placeholders de imagen / logo ============ */
+.placeholder-block {
+  background-color: var(--color-placeholder-bg);
+  border: 1.5px dashed var(--color-placeholder-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  color: var(--color-placeholder-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 1rem;
+}
+
+.placeholder-block i {
+  font-size: 1.5rem;
+  opacity: 0.7;
+}
+
+/* ============ Hero (carrusel) ============ */
+.hero {
+  position: relative;
+}
+
+.hero-carousel .carousel-inner,
+.hero-carousel .carousel-item {
+  height: 100%;
+}
+
+.hero-slide {
+  position: relative;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Fondo del slide: foto corporativa (o placeholder mientras se entrega)
+   con un filtro azul de marca superpuesto y opacidad reducida, para que
+   el texto siempre tenga contraste suficiente encima. */
+.hero-slide__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--color-ink);
+}
+
+.hero-slide__photo.placeholder-block {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  border: none;
+  opacity: 0.4;
+  color: rgba(255, 255, 255, 0.6);
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 1.5rem 2rem;
+  gap: 0.5rem;
+}
+
+.hero-slide__photo.placeholder-block i {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.1rem;
+}
+
+.hero-slide__photo.placeholder-block span {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+/* <picture> es inline por defecto: forzarlo a bloque evita que el
+   <img> de adentro herede un ancho incorrecto. */
+.hero-slide__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+}
+
+.hero-slide__tint {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-primary);
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+.hero-slide__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(125deg, rgba(2, 10, 20, 0.72) 0%, rgba(1, 30, 73, 0.48) 48%, rgba(0, 55, 100, 0.25) 100%);
+}
+
+/* Logo del servicio protagonista del slide (Paynix / Ares / Padlock) */
+.hero-slide__logo {
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 1.75rem;
+}
+
+.hero-slide__logo img {
+  height: auto;
+  width: 50%;
+}
+
+.hero-slide__content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding-block: 2rem;
+}
+
+.hero-slide__content h1 {
+  color: var(--color-white);
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.hero-slide__lead {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 56ch;
+}
+
+.hero-slide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-slide__actions .btn-cta-outline {
+  color: var(--color-white);
+}
+
+.hero-slide__actions .btn-cta-outline:hover {
+  color: var(--color-primary);
+}
+
+.hero-carousel .carousel-control-prev,
+.hero-carousel .carousel-control-next {
+  width: 4.5rem;
+  opacity: 1;
+}
+
+.hero-arrow {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font-size: 1.1rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-carousel .carousel-control-prev:hover .hero-arrow,
+.hero-carousel .carousel-control-next:hover .hero-arrow {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.hero-indicators {
+  bottom: 1.75rem;
+}
+
+.hero-indicators [data-bs-target] {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  opacity: 0.5;
+  background-color: var(--color-white);
+  margin-inline: 5px;
+  transition: width 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-indicators .active {
+  width: 26px;
+  border-radius: var(--radius-pill);
+  opacity: 1;
+  background-color: var(--color-accent);
+}
+
+/* ============ Sobre nosotros ============ */
+.about-media {
+  position: relative;
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+.about-media__image {
+  /* La imagen (imgs/img2_padlock.webp) es un cuadro cuadrado (1:1) con
+     el retrato ya recortado en círculo; forzar una proporción distinta
+     con object-fit:cover le cortaba la parte de abajo. */
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.about-media__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.about-media__badge {
+  position: absolute;
+  left: 1rem;
+  bottom: -1rem;
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  padding: 1rem 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 260px;
+}
+
+.about-media__badge i {
+  font-size: 1.6rem;
+  color: var(--color-accent);
+  background-color: var(--color-accent-light);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.about-media__badge strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+}
+
+.about-media__badge span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.about-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.about-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background-color: var(--color-accent-light);
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+}
+
+.about-highlight i {
+  color: var(--color-primary-mid);
+}
+
+/* ============ Servicios (carrusel de cards) ============ */
+.services-carousel-wrap {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.services-carousel {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Solo padding vertical: el espacio a los lados de la primera/última
+     card se resuelve con su propio margin (ver .service-card), no con
+     padding/margin negativo del track — eso interactuaba mal con
+     scroll-snap y hacía que el scroll inicial "se comiera" el hueco,
+     dejando la primera card pegada al borde. */
+  padding-block: 1.5rem 2rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.services-carousel::-webkit-scrollbar { display: none; }
+
+.service-card {
+  scroll-snap-align: start;
+  flex: 0 0 270px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card:first-child { margin-left: 2rem; }
+.service-card:last-child { margin-right: 2rem; }
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent);
+}
+
+/* Imagen de portada de la card, con el ícono de servicio flotando
+   sobre su esquina inferior — el mismo patrón de "badge" que la
+   imagen de Sobre nosotros, a escala de card. */
+.service-card__media {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.service-card__image {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.service-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.service-card__icon {
+  position: absolute;
+  right: -0.75rem;
+  bottom: -1.25rem;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-light);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border: 3px solid var(--color-white);
+  box-shadow:  2px 2px 6px rgba(4, 15, 28, 0.25);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.service-card:hover .service-card__icon {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.service-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.3;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+}
+
+.service-card__cta {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-primary-mid);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.service-card__cta:hover {
+  gap: 0.65rem;
+  color: var(--color-accent);
+}
+
+.services-carousel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.arrow-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border);
+  color: var(--color-primary);
+  background-color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.arrow-btn:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+/* ============ Aliados ============ */
+.partners-panel {
+  position: relative;
+  background-color: var(--color-ink);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border-radius: var(--radius-lg);
+  padding: 3.5rem 2rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.partners-panel::before {
+  content: "";
+  position: absolute;
+  right: -3rem;
+  bottom: -2.25rem;
+  width: 260px;
+  height: 260px;
+  background-image: url('../imgs/icon_padlock_blanco.webp');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.partners-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.partners-panel .eyebrow,
+.partners-panel .section-title,
+.partners-panel .section-lead {
+  color: var(--color-white);
+}
+
+.partners-panel .eyebrow { color: var(--color-accent); }
+.partners-panel .section-lead { color: rgba(255, 255, 255, 0.75); }
+
+.partners-panel .btn-cta-outline {
+  color: var(--color-white);
+  margin-top: 1.5rem;
+}
+
+.partners-panel .btn-cta-outline:hover { color: var(--color-primary); }
+
+.partners-panel__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem 1.75rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.partner-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  width: auto;
+}
+
+.partner-logo img {
+  height: 100%;
+  width: auto;
+  max-width: 350px;
+  object-fit: contain;
+  opacity: 0.82;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.partner-logo:hover img {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Borrar para activar el botón */
+.partners-panel a{
+  display: none;
+}
+
+/* Tablet: más juntos que en escritorio, donde sí sobra espacio */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .partners-panel__logos { gap: 1.5rem 2rem; }
+  .partner-logo { height: 76px; }
+
+  /* El padding por defecto del .container (0.75rem) se siente muy
+     ajustado en este rango; el hero necesita su propio margen lateral */
+  .hero-slide__content { padding-inline: 2.5rem; }
+}
+
+@media (min-width: 992px) {
+  .partners-panel__logos { gap: 2.75rem; }
+  .partner-logo { height: 100px; }
+}
+
+/* ============ Beneficios ============ */
+.benefit-featured {
+  background-color: var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  color: var(--color-white);
+}
+
+.benefit-featured__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-accent);
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.benefit-featured__text h3 {
+  color: var(--color-white);
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.benefit-featured__text p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  max-width: 52ch;
+  line-height: 1.65;
+}
+
+.benefit-featured__number {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 6rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.08);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.benefit-tile {
+  position: relative;
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+  border-top: 3px solid var(--color-accent);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.benefit-tile:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.benefit-tile:nth-of-type(2n) { border-top-color: var(--color-primary-mid); }
+
+.benefit-tile__number {
+  position: absolute;
+  right: 1rem;
+  top: 0.25rem;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--color-bg-muted);
+  line-height: 1;
+  z-index: 0;
+}
+
+.benefit-tile__icon {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1.1rem;
+  z-index: 1;
+}
+
+.benefit-tile h3 {
+  position: relative;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  z-index: 1;
+}
+
+.benefit-tile p {
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+  z-index: 1;
+}
+
+/* ============ CTA final — formulario de contacto ============ */
+.cta-final {
+  position: relative;
+  background-color: var(--color-dark);
+  padding-block: var(--section-padding-y);
+  overflow: hidden;
+}
+
+.cta-final__pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(7, 172, 237, 0.14), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(0, 100, 168, 0.22), transparent 45%);
+  pointer-events: none;
+}
+
+.cta-final__pattern::after {
+  content: "";
+  position: absolute;
+  left: -2.5rem;
+  bottom: -3.5rem;
+  width: 230px;
+  height: 320px;
+  background-image: url('../imgs/icon_padlock_blanco.webp');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.cta-final .container { position: relative; z-index: 1; }
+
+.cta-final__title {
+  color: var(--color-white);
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.1rem;
+}
+
+.cta-final__text {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+  max-width: 46ch;
+}
+
+.cta-final__points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cta-final__points li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-white);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.cta-final__points i {
+  color: var(--color-accent);
+  font-size: 1.1rem;
+}
+
+.lead-form-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  border-top: 4px solid var(--color-accent);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.lead-form-card .form-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--color-ink);
+  margin-bottom: 0.35rem;
+}
+
+.lead-form-card .form-control,
+.lead-form-card .form-select {
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.lead-form-card .form-control:focus,
+.lead-form-card .form-select:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(7, 172, 237, 0.2);
+}
+
+.lead-form-success {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #EAF7EE;
+  color: var(--color-verified);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+/* ============ Footer ============ */
+.site-footer {
+  background-color: var(--color-ink);
+  color: rgba(255, 255, 255, 0.75);
+  padding-block: 4.5rem 2rem;
+}
+
+.navbar-brand--footer {
+  color: var(--color-white) !important;
+  margin-bottom: 1rem;
+}
+
+.footer-about {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.65);
+  max-width: 32ch;
+  margin-bottom: 1.5rem;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.65rem;
+}
+
+.footer-social__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-social__icon:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.footer-heading {
+  color: var(--color-white);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.35rem;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-links a,
+.footer-links span {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--color-accent);
+}
+
+.footer-links--contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.footer-links--contact a,
+.footer-links--contact span {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.footer-links--contact i {
+  color: var(--color-accent);
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.footer-divider {
+  border-color: rgba(255, 255, 255, 0.12);
+  margin: 2.5rem 0 1.5rem;
+  opacity: 1;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.footer-bottom p { margin: 0; }
+
+/* =========================================================
+   Media queries — desktop, laptop, tablet, móvil
+   ========================================================= */
+
+/* Móviles pequeños */
+@media (max-width: 575.98px) {
+  :root {
+    --fs-h1: 1.9rem;
+    --fs-h2: 1.65rem;
+    --section-padding-y: 3.5rem;
+  }
+
+  /* Margen lateral: que ningún contenido quede pegado al borde */
+  .container { padding-inline: 1.25rem; }
+
+  .hero-slide { min-height: 640px; }
+  .hero-slide__content { padding-block: 4.5rem 4rem; }
+  .hero-carousel .carousel-control-prev,
+  .hero-carousel .carousel-control-next { display: none; }
+
+  /* Botones del hero en columna: evita el wrap impredecible que
+     hacía que el bloque de acciones chocara con los indicadores */
+  .hero-slide__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-indicators { bottom: 1.25rem; }
+
+  /* La primera/última card usan el mismo margen que el resto de la
+     página en este ancho */
+  .service-card:first-child { margin-left: 1.25rem; }
+  .service-card:last-child { margin-right: 1.25rem; }
+
+  .benefit-featured { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+  .benefit-featured__number { display: none; }
+
+  .lead-form-card { padding: 1.5rem; }
+}
+
+/* Tablets (Bootstrap md, >= 768px) */
+@media (min-width: 768px) {
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Laptop / escritorio pequeño (Bootstrap lg, >= 992px) */
+@media (min-width: 992px) {
+  :root {
+    --fs-h1: 3.1rem;
+    --fs-h2: 2.5rem;
+  }
+
+  .benefits-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .service-card {
+    flex: 0 0 calc((100% - 2 * 1.5rem) / 3);
+  }
+
+  .about-media__badge { left: -2rem; }
+}
+
+/* Escritorio grande (Bootstrap xl, >= 1200px) */
+@media (min-width: 1200px) {
+  .hero-slide { min-height: 680px; }
+}
+
+/* Navbar: colapsa a partir de lg (el toggler ya está oculto en d-lg-flex) */
+@media (max-width: 991.98px) {
+  .navbar-links-wrap { display: none !important; }
+}
+
+/* =========================================================
+   Página interna — Sobre nosotros
+   ========================================================= */
+
+/* ============ Encabezado de página ============ */
+.page-header {
+  position: relative;
+  background-color: var(--color-ink);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  padding-block: 3rem 4rem;
+  overflow: hidden;
+}
+
+.page-header::after {
+  content: "";
+  position: absolute;
+  right: -3rem;
+  bottom: -2.25rem;
+  width: 260px;
+  height: 260px;
+  background-image: url('../imgs/icon_padlock_blanco.webp');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.page-header .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 1.75rem;
+}
+
+.page-breadcrumb a {
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.2s ease;
+}
+
+.page-breadcrumb a:hover {
+  color: var(--color-accent);
+}
+
+.page-breadcrumb i {
+  font-size: 0.7rem;
+}
+
+.page-header__title {
+  color: var(--color-white);
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  max-width: 18ch;
+}
+
+.page-header__lead {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+  max-width: 60ch;
+  margin-bottom: 0;
+}
+
+.page-header__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.page-header__point {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+}
+
+.page-header__point i {
+  color: var(--color-accent);
+}
+
+/* ============ En qué trabajamos ============ */
+.solutions-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.solutions-section::before {
+  content: "";
+  position: absolute;
+  right: -3rem;
+  bottom: -2.25rem;
+  width: 260px;
+  height: 260px;
+  background-image: url('../imgs/icon_padlock.webp');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.solutions-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.solutions-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.solution-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.solution-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent);
+}
+
+.solution-card__icon {
+  width: 64px;
+  height: 64px;
+  margin-inline: auto;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background-color: var(--color-accent-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+}
+
+/* Cuando el ícono es un logo propio (Paynix, Ares) en vez de un
+   ícono genérico, se ajusta dentro del mismo círculo */
+.solution-card__icon img {
+  max-width: 62%;
+  max-height: 52%;
+  object-fit: contain;
+}
+
+.solution-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.solution-card p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ============ Trayectoria (timeline) ============ */
+.timeline {
+  position: relative;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 27px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background-color: var(--color-border);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 4.5rem;
+  margin-bottom: 2rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item__marker {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  border: 4px solid var(--color-bg-muted);
+  box-shadow: var(--shadow-sm);
+  z-index: 1;
+}
+
+.timeline-item:nth-child(2n) .timeline-item__marker {
+  background-color: var(--color-primary-mid);
+}
+
+.timeline-item:last-child .timeline-item__marker {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.timeline-item__content {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+}
+
+.timeline-item h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-item p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ============ Panel de cierre (CTA) ============ */
+.closing-panel {
+  background-color: var(--color-ink);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border-radius: var(--radius-lg);
+  padding: 3.5rem 2rem;
+  text-align: center;
+}
+
+.closing-panel .eyebrow {
+  color: var(--color-accent);
+  justify-content: center;
+}
+
+.closing-panel .section-title {
+  color: var(--color-white);
+}
+
+.closing-panel .section-lead {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.closing-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.closing-panel .btn-cta-outline {
+  color: var(--color-white);
+}
+
+.closing-panel .btn-cta-outline:hover {
+  color: var(--color-primary);
+}
+
+/* ---- Variante: cierre con tarjeta de contacto ---- */
+.closing-panel--contact {
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  padding: 2.75rem 2.15rem;
+}
+
+@media (min-width: 992px) {
+  .closing-panel--contact {
+    padding: 3.5rem 4rem;
+  }
+}
+
+.closing-panel--contact::before {
+  content: "";
+  position: absolute;
+  left: -3rem;
+  bottom: -2.25rem;
+  width: 260px;
+  height: 260px;
+  background-image: url('../imgs/icon_padlock_blanco.webp');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.closing-panel--contact > .row {
+  position: relative;
+  z-index: 1;
+}
+
+.closing-panel--contact .eyebrow {
+  justify-content: flex-start;
+}
+
+.closing-panel--contact .section-lead {
+  margin-inline: 0;
+}
+
+.closing-panel--contact .closing-panel__actions {
+  justify-content: flex-start;
+}
+
+.contact-card__title {
+  font-weight: 700;
+  color: var(--color-white);
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.contact-card__row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.2s ease;
+}
+
+a.contact-card__row:hover {
+  color: var(--color-accent);
+}
+
+.contact-card__row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contact-card__row--highlight {
+  background-color: rgba(255, 255, 255, 0.08);
+  margin: 0.25rem -0.85rem 0.5rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  border-bottom: none;
+}
+
+.contact-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.contact-card__row--highlight .contact-card__icon {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.contact-card__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-card__text strong {
+  font-size: 0.95rem;
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.contact-card__text span {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+@media (min-width: 768px) {
+  .solutions-row { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* =========================================================
+   Página interna — Servicio (plantilla reutilizable)
+   ========================================================= */
+
+/* ============ Hero del servicio ============ */
+.service-hero {
+  position: relative;
+  background-color: var(--color-ink);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  padding-block: 3rem 4rem;
+  overflow: hidden;
+}
+
+.service-hero::before {
+  content: "";
+  position: absolute;
+  left: -3rem;
+  bottom: -4rem;
+  width: 280px;
+  height: 280px;
+  background-image: url('../imgs/icon_paynix.webp');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.06;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
+
+.service-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.service-hero__logo {
+  height: 30px;
+  margin-bottom: 1.5rem;
+}
+
+.service-hero__title {
+  color: var(--color-white);
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.18;
+  margin-bottom: 1.1rem;
+}
+
+.service-hero__title span {
+  color: var(--color-accent);
+}
+
+.service-hero__lead {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+  max-width: 50ch;
+  margin-bottom: 2rem;
+}
+
+.service-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.service-hero__media {
+  aspect-ratio: 4 / 3;
+}
+
+.service-hero__media.placeholder-block {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.service-hero__media.placeholder-block i { color: rgba(255, 255, 255, 0.5); }
+
+/* ============ Características (grid de 4) ============ */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1200px) {
+  .features-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ============ Seguridad y control (banda oscura) ============ */
+.capability-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  text-align: left;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .capability-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1200px) {
+  .capability-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.capability-item__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.capability-item h3 {
+  color: var(--color-white);
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.capability-item p {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ============ Panel de control (imagen + checklist) ============ */
+.panel-media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.panel-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.panel-checklist {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.panel-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.panel-checklist i {
+  color: var(--color-accent);
+  font-size: 1.15rem;
+}
+
+/* ============ Preguntas frecuentes ============ */
+.service-faq .accordion-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.service-faq .accordion-button {
+  font-family: var(--font-base);
+  font-weight: 600;
+  color: var(--color-ink);
+  background-color: var(--color-white);
+}
+
+.service-faq .accordion-button:not(.collapsed) {
+  color: var(--color-primary);
+  background-color: var(--color-accent-light);
+  box-shadow: none;
+}
+
+.service-faq .accordion-button:focus {
+  box-shadow: 0 0 0 3px rgba(7, 172, 237, 0.25);
+}
+
+.service-faq .accordion-button::after {
+  filter: none;
+}
+
+.service-faq .accordion-body {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* ============ CTA final con marca de agua del servicio ============ */
+.closing-panel--paynix {
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-panel--paynix::before {
+  content: "";
+  position: absolute;
+  right: -3rem;
+  bottom: -4rem;
+  width: 260px;
+  height: 260px;
+  background-image: url('../imgs/icon_paynix.webp');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.05;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
+
+/* =========================================================
+   Página interna — Servicios (catálogo)
+   ========================================================= */
+
+/* Secciones más compactas entre sí, sin franjas de fondo alternas */
+.section-block--tight {
+  padding-block: 1.25rem;
+}
+
+/* Card blanca por pilar, con el color representativo como barra inferior */
+.pillar-card {
+  position: relative;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.pillar-card::before {
+  content: "";
+  position: absolute;
+  bottom: -1.75rem;
+  width: 220px;
+  height: 220px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+/* El ícono queda del lado contrario al texto, alineado con el borde
+   interno del contenido (sin sangrar fuera de la card). */
+.pillar-card--devices::before,
+.pillar-card--ares::before {
+  right: 2rem;
+}
+
+.pillar-card--paynix::before,
+.pillar-card--financieras::before {
+  left: 2rem;
+}
+
+.pillar-card--devices::before,
+.pillar-card--financieras::before {
+  background-image: url('../imgs/icon_padlock.webp');
+}
+
+.pillar-card--paynix::before {
+  background-image: url('../imgs/icon_paynix_color.webp');
+}
+
+.pillar-card--ares::before {
+  background-image: url('../imgs/icon_ares_color.webp');
+}
+
+.pillar-card__body {
+  position: relative;
+  z-index: 1;
+  padding: 3rem 2rem 2.5rem;
+}
+
+/* En escritorio, el bloque de texto se alinea hacia el mismo lado
+   en el que está ubicado (el que queda a la derecha, alinea a la derecha). */
+@media (min-width: 992px) {
+  .pillar-content--right {
+    text-align: right;
+  }
+
+  .pillar-content--right .panel-checklist li {
+    justify-content: flex-end;
+  }
+}
+
+.pillar-card__bar {
+  position: relative;
+  z-index: 2;
+  height: 10px;
+  width: 100%;
+}
+
+.pillar-card__bar--devices {
+  background: linear-gradient(90deg, var(--color-primary-mid), var(--color-primary));
+}
+
+.pillar-card__bar--paynix {
+  background: linear-gradient(90deg, #70E459, #0FAB84);
+}
+
+.pillar-card__bar--ares {
+  background: linear-gradient(90deg, #913F8F, #E9553A);
+}
+
+.pillar-card__bar--financieras {
+  background-color: var(--color-accent);
+}
+
+.pillar-visual {
+  background-color: var(--color-accent-light);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.pillar-visual__icon {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.pillar-visual__icon img {
+  width: 52%;
+  height: 52%;
+  object-fit: contain;
+}
+
+.pillar-visual__modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.pillar-visual__module {
+  background-color: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-primary-mid);
+}
+
+.pillar-block__eyebrow {
+  color: var(--color-primary-mid);
+}
+

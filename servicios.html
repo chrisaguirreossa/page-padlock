@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios | Padlock</title>
+  <meta name="description" content="Conoce las cuatro soluciones de Padlock: gestión de dispositivos, Paynix, Ares y creación de financieras, todas sobre un mismo ecosistema tecnológico y financiero.">
+
+  <link rel="icon" type="image/svg+xml" href="imgs/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="css/styles.css?v=56">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ===== Navbar ===== -->
+  <header class="site-navbar" id="siteNavbar">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="imgs/logo_padlock.webp" alt="logo">
+        </a>
+
+        <div class="d-none d-lg-flex navbar-links-wrap">
+          <ul class="navbar-links">
+            <li><a href="index.html#inicio" class="nav-link-custom" target="_blank" rel="noopener">Inicio</a></li>
+            <li><a href="servicios.html" class="nav-link-custom active">Servicios</a></li>
+            <li><a href="index.html#aliados" class="nav-link-custom" target="_blank" rel="noopener">Aliados</a></li>
+            <li><a href="index.html#contacto" class="nav-link-custom" target="_blank" rel="noopener">Contacto</a></li>
+            <li><a href="nosotros.html" class="nav-link-custom" target="_blank" rel="noopener">Quienes somos</a></li>
+          </ul>
+          <a href="index.html#contacto" class="btn btn-cta btn-cta--sm" target="_blank" rel="noopener">Solicitar información</a>
+        </div>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteNav"
+          aria-controls="siteNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== Menú móvil (offcanvas) ===== -->
+  <div class="offcanvas offcanvas-end site-menu" tabindex="-1" id="siteNav" aria-labelledby="siteNavLabel">
+    <div class="site-menu__header">
+      <a class="navbar-brand" href="index.html" id="siteNavLabel">
+        <img src="imgs/logo_padlock.webp" alt="">
+      </a>
+      <button type="button" class="site-menu__close" data-bs-dismiss="offcanvas" aria-label="Cerrar menú">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <ul class="site-menu__list list-unstyled">
+      <li><a href="index.html#inicio" class="site-menu__item" target="_blank" rel="noopener"><i class="bi bi-house"></i>Inicio</a></li>
+      <li><a href="nosotros.html" class="site-menu__item" target="_blank" rel="noopener"><i class="bi bi-people"></i>Sobre nosotros</a></li>
+      <li><a href="servicios.html" class="site-menu__item"><i class="bi bi-grid"></i>Servicios</a></li>
+      <li><a href="index.html#aliados" class="site-menu__item" target="_blank" rel="noopener"><i class="bi bi-building"></i>Aliados</a></li>
+      <li><a href="index.html#contacto" class="site-menu__item" target="_blank" rel="noopener"><i class="bi bi-envelope"></i>Contacto</a></li>
+    </ul>
+
+    <a href="index.html#contacto" class="btn btn-cta w-100 mt-3" target="_blank" rel="noopener">Solicitar información</a>
+  </div>
+
+  <main id="main">
+
+    <!-- ===== Encabezado de página ===== -->
+    <header class="page-header">
+      <div class="container">
+        <nav class="page-breadcrumb" aria-label="Ruta de navegación">
+          <a href="index.html" target="_blank" rel="noopener">Inicio</a>
+          <i class="bi bi-chevron-right"></i>
+          <span>Servicios</span>
+        </nav>
+
+        <p class="eyebrow eyebrow--on-dark">Servicios</p>
+        <h1 class="page-header__title">Todo lo que Padlock pone a tu servicio</h1>
+        <p class="page-header__lead">
+          Tecnología y finanzas en un mismo ecosistema: elige la solución que tu empresa necesita hoy
+          y súmale las demás cuando estés listo.
+        </p>
+
+        <div class="page-header__points">
+          <span class="page-header__point"><i class="bi bi-phone"></i>Dispositivos</span>
+          <span class="page-header__point"><i class="bi bi-credit-card"></i>Pagos</span>
+          <span class="page-header__point"><i class="bi bi-graph-up-arrow"></i>Crédito</span>
+          <span class="page-header__point"><i class="bi bi-bank2"></i>Financieras</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Gestión de dispositivos ===== -->
+    <section class="section-block section-block--tight">
+      <div class="container">
+        <div class="pillar-card pillar-card--devices reveal">
+          <div class="pillar-card__body row align-items-center gy-5">
+
+            <div class="col-lg-6">
+              <div class="pillar-visual">
+                <div class="pillar-visual__icon"><i class="bi bi-phone"></i></div>
+                <div class="pillar-visual__modules">
+                  <span class="pillar-visual__module">Bloqueo y desbloqueo</span>
+                  <span class="pillar-visual__module">Android / iOS / Google TV</span>
+                  <span class="pillar-visual__module">Individual o masiva</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <p class="eyebrow pillar-block__eyebrow">Tecnología</p>
+              <h2 class="section-title">Gestión de dispositivos</h2>
+              <p class="section-text">
+                Administra, bloquea y desbloquea equipos Android, iOS y Google TV desde una sola
+                plataforma, de forma individual o masiva, con control total sobre cada dispositivo.
+              </p>
+
+              <ul class="panel-checklist">
+                <li><i class="bi bi-check-circle-fill"></i>Licencias de bloqueo y desbloqueo</li>
+                <li><i class="bi bi-check-circle-fill"></i>Control remoto de dispositivos</li>
+                <li><i class="bi bi-check-circle-fill"></i>Gestión individual o masiva</li>
+              </ul>
+
+              <a href="#" class="btn btn-cta-outline mt-2" title="Página en construcción" target="_blank" rel="noopener">
+                Conocer más <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+
+          </div>
+          <div class="pillar-card__bar pillar-card__bar--devices"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Paynix ===== -->
+    <section class="section-block section-block--tight">
+      <div class="container">
+        <div class="pillar-card pillar-card--paynix reveal">
+          <div class="pillar-card__body row align-items-center gy-5">
+
+            <div class="col-lg-6 order-lg-2">
+              <div class="pillar-visual">
+                <div class="pillar-visual__icon"><img src="imgs/icon_paynix_color.webp" alt="Paynix"></div>
+                <div class="pillar-visual__modules">
+                  <span class="pillar-visual__module">Pagos multicanal</span>
+                  <span class="pillar-visual__module">Conciliación automática</span>
+                  <span class="pillar-visual__module">Reportes en tiempo real</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 order-lg-1 pillar-content--right">
+              <p class="eyebrow pillar-block__eyebrow">Pagos</p>
+              <h2 class="section-title">Paynix</h2>
+              <p class="section-text">
+                La pasarela de pagos de Padlock: recibe, procesa y concilia los pagos de tu empresa con
+                cifrado de extremo a extremo y control total sobre cada transacción.
+              </p>
+
+              <ul class="panel-checklist">
+                <li><i class="bi bi-check-circle-fill"></i>Pasarela de pagos propia</li>
+                <li><i class="bi bi-check-circle-fill"></i>Conciliación automática</li>
+                <li><i class="bi bi-check-circle-fill"></i>Panel de riesgo en tiempo real</li>
+              </ul>
+
+              <a href="paynix.html" class="btn btn-cta-outline mt-2" target="_blank" rel="noopener">
+                Conocer Paynix <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+
+          </div>
+          <div class="pillar-card__bar pillar-card__bar--paynix"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Ares ===== -->
+    <section class="section-block section-block--tight">
+      <div class="container">
+        <div class="pillar-card pillar-card--ares reveal">
+          <div class="pillar-card__body row align-items-center gy-5">
+
+            <div class="col-lg-6">
+              <div class="pillar-visual">
+                <div class="pillar-visual__icon"><img src="imgs/icon_ares_color.webp" alt="Ares"></div>
+                <div class="pillar-visual__modules">
+                  <span class="pillar-visual__module">Administración de cartera</span>
+                  <span class="pillar-visual__module">Motor de decisión</span>
+                  <span class="pillar-visual__module">Consulta central de riesgo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <p class="eyebrow pillar-block__eyebrow">Crédito</p>
+              <h2 class="section-title">Ares</h2>
+              <p class="section-text">
+                Ares centraliza la creación de clientes, solicitudes, seguimiento de créditos,
+                amortización y cálculo de crédito, dándole a tu equipo control total sobre cada
+                etapa del proceso.
+              </p>
+
+              <ul class="panel-checklist">
+                <li><i class="bi bi-check-circle-fill"></i>Administración de cartera</li>
+                <li><i class="bi bi-check-circle-fill"></i>Motor de decisión</li>
+                <li><i class="bi bi-check-circle-fill"></i>Consulta central de riesgo</li>
+              </ul>
+
+              <a href="#" class="btn btn-cta-outline mt-2" title="Página en construcción" target="_blank" rel="noopener">
+                Conocer Ares <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+
+          </div>
+          <div class="pillar-card__bar pillar-card__bar--ares"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Creación de financieras ===== -->
+    <section class="section-block section-block--tight">
+      <div class="container">
+        <div class="pillar-card pillar-card--financieras reveal">
+          <div class="pillar-card__body row align-items-center gy-5">
+
+            <div class="col-lg-6 order-lg-2">
+              <div class="pillar-visual">
+                <div class="pillar-visual__icon"><i class="bi bi-bank2"></i></div>
+                <div class="pillar-visual__modules">
+                  <span class="pillar-visual__module">Estructuración legal y operativa</span>
+                  <span class="pillar-visual__module">Acompañamiento experto</span>
+                  <span class="pillar-visual__module">Base para Paynix y Ares</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 order-lg-1 pillar-content--right">
+              <p class="eyebrow pillar-block__eyebrow">Estructura financiera</p>
+              <h2 class="section-title">Creación de financieras</h2>
+              <p class="section-text">
+                Ayudamos a tu empresa a crear y estructurar su propia financiera, sentando las bases
+                del ecosistema sobre el que después operan Paynix y Ares.
+              </p>
+
+              <ul class="panel-checklist">
+                <li><i class="bi bi-check-circle-fill"></i>Estructuración de tu financiera</li>
+                <li><i class="bi bi-check-circle-fill"></i>Acompañamiento legal y operativo</li>
+                <li><i class="bi bi-check-circle-fill"></i>Punto de partida para Paynix y Ares</li>
+              </ul>
+
+              <a href="#" class="btn btn-cta-outline mt-2" title="Página en construcción" target="_blank" rel="noopener">
+                Conocer más <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+
+          </div>
+          <div class="pillar-card__bar pillar-card__bar--financieras"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Cierre — CTA ===== -->
+    <section class="section-block section-block--muted">
+      <div class="container">
+        <div class="closing-panel closing-panel--contact reveal">
+          <div class="row align-items-center gy-5">
+
+            <div class="col-lg-7">
+              <p class="eyebrow eyebrow--on-dark">Contáctanos</p>
+              <h2 class="section-title">¿Listo para elegir la solución adecuada para tu empresa?</h2>
+              <p class="section-lead">
+                Cuéntale a nuestro equipo el reto que quieres resolver y te ayudamos a definir por
+                dónde empezar.
+              </p>
+
+              <ul class="cta-final__points">
+                <li><i class="bi bi-check-circle-fill"></i>Asesoría sin costo</li>
+                <li><i class="bi bi-check-circle-fill"></i>Respuesta en menos de 24 horas</li>
+                <li><i class="bi bi-check-circle-fill"></i>Soluciones a la medida de tu empresa</li>
+              </ul>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="contact-card">
+                <p class="contact-card__title">Habla directo con nuestro equipo</p>
+
+                <a href="https://wa.me/573186508518?text=Hola%2C%20quiero%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Padlock." class="contact-card__row contact-card__row--highlight" target="_blank" rel="noopener">
+                  <span class="contact-card__icon"><i class="bi bi-whatsapp"></i></span>
+                  <span class="contact-card__text">
+                    <strong>Escríbenos por WhatsApp</strong>
+                    <span>+57 318 650 8518</span>
+                  </span>
+                </a>
+
+                <a href="mailto:contacto@padlock.com.co" class="contact-card__row" target="_blank" rel="noopener">
+                  <span class="contact-card__icon"><i class="bi bi-envelope"></i></span>
+                  <span class="contact-card__text">
+                    <strong>Escríbenos un correo</strong>
+                    <span>contacto@padlock.com.co</span>
+                  </span>
+                </a>
+
+                <div class="contact-card__row">
+                  <span class="contact-card__icon"><i class="bi bi-clock"></i></span>
+                  <span class="contact-card__text">
+                    <strong>Horario de atención</strong>
+                    <span>Lun. a vie. — 8:00 a.m. a 6:00 p.m.</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-5">
+
+        <div class="col-lg-4">
+          <a class="navbar-brand navbar-brand--footer" href="index.html">
+            <img src="imgs/logo_padlock_blanco.webp" alt="logo_padlock_blanco">
+          </a>
+          <p class="footer-about">
+            Tecnología y soluciones financieras para empresas que buscan crecer con más control,
+            seguridad y eficiencia.
+          </p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/share/1aCfFuRcXZ/?mibextid=wwXIfr" class="footer-social__icon" aria-label="Síguenos en Facebook" title="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/padlock_sw/" class="footer-social__icon" aria-label="Síguenos en Instagram" title="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social__icon" aria-label="Síguenos en Tik Tok" title="Página en construcción" target="_blank" rel="noopener"><i class="bi bi-tiktok"></i></a>
+            <a href="#" class="footer-social__icon" aria-label="Síguenos en Youtube" title="Página en construcción" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h3 class="footer-heading">Navegación</h3>
+          <ul class="footer-links">
+            <li><a href="index.html#inicio" target="_blank" rel="noopener">Inicio</a></li>
+            <li><a href="nosotros.html" target="_blank" rel="noopener">Sobre nosotros</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="index.html#aliados" target="_blank" rel="noopener">Aliados</a></li>
+            <li><a href="index.html#contacto" target="_blank" rel="noopener">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h3 class="footer-heading">Servicios</h3>
+          <ul class="footer-links">
+            <li><a href="#" title="Página en construcción" target="_blank" rel="noopener">Gestión de dispositivos</a></li>
+            <li><a href="paynix.html">Paynix</a></li>
+            <li><a href="#" title="Página en construcción" target="_blank" rel="noopener">Ares</a></li>
+            <li><a href="#" title="Página en construcción" target="_blank" rel="noopener">Creación de financieras</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h3 class="footer-heading">Información</h3>
+          <ul class="footer-links">
+            <li><a href="nosotros.html" target="_blank" rel="noopener">Sobre nosotros</a></li>
+            <li><a href="#" title="Página en construcción" target="_blank" rel="noopener">Preguntas frecuentes</a></li>
+            <li><a href="#" title="Página en construcción" target="_blank" rel="noopener">Política de privacidad</a></li>
+            <li><a href="#" title="Página en construcción" target="_blank" rel="noopener">Términos y condiciones</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h3 class="footer-heading">Contacto</h3>
+          <ul class="footer-links footer-links--contact">
+            <li class="align-items-center"><i class="bi bi-envelope"></i><a href="mailto:contacto@padlock.com.co" target="_blank" rel="noopener">contacto@padlock.com.co</a></li>
+            <li class="align-items-center"><i class="bi bi-whatsapp"></i><a href="https://wa.me/573186508518" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li class="align-items-center"><i class="bi bi-clock"></i><span>Lun. a vie. — 8:00 a.m. a 6:00 p.m.</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear">2026</span> Todos los derechos reservados.</p>
+        <p class="footer-bottom__note">Un producto de Padlock S.A.S</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js?v=2"></script>
+</body>
+</html>
