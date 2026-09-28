@@ -2038,17 +2038,21 @@ a.contact-card__row:hover {
 /* El ícono queda del lado contrario al texto, alineado con el borde
    interno del contenido (sin sangrar fuera de la card). */
 .pillar-card--devices::before,
-.pillar-card--ares::before {
+.pillar-card--ares::before,
+.pillar-card--licencias::before,
+.pillar-card--consulta::before {
   right: 2rem;
 }
 
 .pillar-card--paynix::before,
-.pillar-card--financieras::before {
+.pillar-card--financieras::before,
+.pillar-card--motordecision::before {
   left: 2rem;
 }
 
 .pillar-card--devices::before,
-.pillar-card--financieras::before {
+.pillar-card--financieras::before,
+.pillar-card--licencias::before {
   background-image: url('../imgs/icon_padlock.webp');
 }
 
@@ -2056,7 +2060,9 @@ a.contact-card__row:hover {
   background-image: url('../imgs/icon_paynix_color.webp');
 }
 
-.pillar-card--ares::before {
+.pillar-card--ares::before,
+.pillar-card--motordecision::before,
+.pillar-card--consulta::before {
   background-image: url('../imgs/icon_ares_color.webp');
 }
 
@@ -2101,57 +2107,88 @@ a.contact-card__row:hover {
   background-color: var(--color-accent);
 }
 
+.pillar-card__bar--licencias {
+  background: linear-gradient(90deg, var(--color-primary-mid), var(--color-primary));
+}
+
+.pillar-card__bar--cartera {
+  background: linear-gradient(90deg, var(--color-primary-mid), var(--color-primary));
+}
+
+.pillar-card__bar--motordecision,
+.pillar-card__bar--consulta {
+  background: linear-gradient(90deg, #913F8F, #E9553A);
+}
+
 .pillar-visual {
+  position: relative;
   background-color: var(--color-accent-light);
   border-radius: var(--radius-lg);
-  padding: 3rem 2rem;
-  min-height: 320px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  text-align: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
 }
 
-.pillar-visual__icon {
-  width: 96px;
-  height: 96px;
-  border-radius: var(--radius-lg);
-  background-color: var(--color-white);
-  box-shadow: var(--shadow-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.5rem;
-  color: var(--color-primary);
-  flex-shrink: 0;
+.pillar-visual__image {
+  position: absolute;
+  inset: 0;
 }
 
-.pillar-visual__icon img {
-  width: 52%;
-  height: 52%;
-  object-fit: contain;
-}
-
-.pillar-visual__modules {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-}
-
-.pillar-visual__module {
-  background-color: var(--color-bg-muted);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  padding: 0.4rem 0.9rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-primary-mid);
+.pillar-visual__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .pillar-block__eyebrow {
   color: var(--color-primary-mid);
+}
+
+/* =========================================================
+   Página interna — Servicio: Ares (tema de color propio)
+   ========================================================= */
+.theme-ares {
+  --color-accent: #E73189;
+  --color-accent-light: #FCEAF3;
+}
+
+.theme-ares .btn-cta {
+  color: var(--color-white);
+}
+
+.theme-ares .service-faq .accordion-button:focus {
+  box-shadow: 0 0 0 3px rgba(231, 49, 137, 0.25);
+}
+
+.service-hero--ares::before {
+  background-image: url('../imgs/icon_ares_color.webp');
+}
+
+.service-hero__accent-bar {
+  width: 64px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #913F8F, #E9553A);
+  margin: 1.25rem 0 1.5rem;
+}
+
+.closing-panel--ares {
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-panel--ares::before {
+  content: "";
+  position: absolute;
+  right: -3rem;
+  bottom: -4rem;
+  width: 260px;
+  height: 260px;
+  background-image: url('../imgs/icon_ares_color.webp');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.05;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
 }
 
