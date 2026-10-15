@@ -2172,6 +2172,37 @@ a.contact-card__row:hover {
   margin: 1.25rem 0 1.5rem;
 }
 
+/* =========================================================
+   Páginas internas de servicio genéricas (marca Padlock)
+   ========================================================= */
+.service-hero--padlock::before {
+  background-image: url('../imgs/icon_padlock.webp');
+}
+
+.service-hero__accent-bar--blue {
+  background: linear-gradient(90deg, var(--color-primary-mid), var(--color-accent));
+}
+
+.closing-panel--padlock {
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-panel--padlock::before {
+  content: "";
+  position: absolute;
+  right: -3rem;
+  bottom: -4rem;
+  width: 260px;
+  height: 260px;
+  background-image: url('../imgs/icon_padlock.webp');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.05;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
+
 .closing-panel--ares {
   position: relative;
   overflow: hidden;
