@@ -15,7 +15,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <link rel="stylesheet" href="css/styles.css?v=78">
+  <link rel="stylesheet" href="css/styles.css?v=82">
 </head>
 <body>
 
@@ -73,7 +73,7 @@
   <main id="main">
 
     <!-- ===== Hero del servicio ===== -->
-    <header class="service-hero service-hero--padlock">
+    <header class="service-hero service-hero--padlock service-hero--sky">
       <div class="container">
         <div class="row align-items-center gy-5">
 
@@ -105,10 +105,8 @@
           </div>
 
           <div class="col-lg-6">
-            <div class="service-hero__media placeholder-block" role="img" aria-label="Imagen — Panel de gestión de dispositivos (vista previa)">
-              <i class="bi bi-image"></i>
-              <span>Imagen — Panel de gestión de dispositivos (vista previa)</span>
-            </div>
+            <img src="imgs/img_gestion_hero.webp" class="service-hero__figure service-hero__figure--wide" width="1082" height="813"
+                 alt="Celular con gorra de policía y candado custodiando varios dispositivos tras las rejas">
           </div>
 
         </div>
@@ -131,72 +129,35 @@
             <span class="benefit-tile__number">01</span>
             <div class="benefit-tile__icon"><i class="bi bi-phone"></i></div>
             <h3>Registra tus equipos</h3>
-            <p>Inscribe dispositivos Android, iOS y Google TV de forma individual o masiva.</p>
+            <p>Inscribe tus equipos de forma individual o masiva, sin importar su sistema.</p>
+            <p class="benefit-tile__extra"><strong>Multiplataforma:</strong> Android, iOS y Google TV se gestionan desde un mismo lugar.</p>
           </div>
           <div class="benefit-tile reveal" data-reveal-delay="80">
             <span class="benefit-tile__number">02</span>
             <div class="benefit-tile__icon"><i class="bi bi-sliders"></i></div>
             <h3>Configura y controla</h3>
             <p>Define reglas y acciones sobre cada dispositivo desde un solo panel.</p>
+            <p class="benefit-tile__extra"><strong>Acciones masivas y control remoto:</strong> Aplica cambios a cientos de equipos a la vez, sin tenerlos en tus manos.</p>
           </div>
           <div class="benefit-tile reveal" data-reveal-delay="160">
             <span class="benefit-tile__number">03</span>
             <div class="benefit-tile__icon"><i class="bi bi-graph-up-arrow"></i></div>
             <h3>Monitorea y actúa</h3>
             <p>Consulta el estado de tu inventario y actúa en el momento en que lo necesites.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Características ===== -->
-    <section id="caracteristicas" class="section-block section-block--muted">
-      <div class="container">
-        <div class="section-heading-block reveal">
-          <p class="eyebrow">Características</p>
-          <h2 class="section-title">Todo lo que la gestión de dispositivos pone a tu favor</h2>
-          <p class="section-lead mx-auto">
-            Herramientas pensadas para equipos que necesitan control, no complicaciones.
-          </p>
-        </div>
-
-        <div class="features-grid">
-          <div class="benefit-tile reveal" data-reveal-delay="0">
-            <span class="benefit-tile__number">01</span>
-            <div class="benefit-tile__icon"><i class="bi bi-phone"></i></div>
-            <h3>Multiplataforma</h3>
-            <p>Gestiona equipos Android, iOS y Google TV desde un mismo lugar.</p>
-          </div>
-          <div class="benefit-tile reveal" data-reveal-delay="80">
-            <span class="benefit-tile__number">02</span>
-            <div class="benefit-tile__icon"><i class="bi bi-collection"></i></div>
-            <h3>Acciones masivas</h3>
-            <p>Aplica cambios a cientos de dispositivos a la vez, sin hacerlo uno por uno.</p>
-          </div>
-          <div class="benefit-tile reveal" data-reveal-delay="160">
-            <span class="benefit-tile__number">03</span>
-            <div class="benefit-tile__icon"><i class="bi bi-sliders2"></i></div>
-            <h3>Control remoto</h3>
-            <p>Actúa sobre cada equipo sin necesidad de tenerlo en tus manos.</p>
-          </div>
-          <div class="benefit-tile reveal" data-reveal-delay="240">
-            <span class="benefit-tile__number">04</span>
-            <div class="benefit-tile__icon"><i class="bi bi-clock-history"></i></div>
-            <h3>Historial y trazabilidad</h3>
-            <p>Consulta qué se hizo, cuándo y sobre qué dispositivo.</p>
+            <p class="benefit-tile__extra"><strong>Historial y trazabilidad:</strong> Revisa qué se hizo, cuándo y sobre qué dispositivo.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===== Seguridad y control ===== -->
-    <section id="seguridad" class="section-block">
+    <section id="seguridad" class="section-block section-block--muted">
       <div class="container">
         <div class="partners-panel reveal">
           <p class="eyebrow eyebrow--on-dark">Seguridad y control</p>
-          <h2 class="section-title">Cada dispositivo, bajo el mismo estándar de seguridad de Padlock</h2>
+          <h2 class="section-title">Cada dispositivo, bajo el mismo <br> estándar de seguridad de Padlock</h2>
           <p class="section-lead mx-auto">
-            La seguridad no es un extra: es la base sobre la que se administra cada equipo.
+            La seguridad no es un extra, es la base sobre la que se administra cada equipo.
           </p>
 
           <div class="capability-grid">
@@ -208,7 +169,7 @@
             <div class="capability-item">
               <div class="capability-item__icon"><i class="bi bi-eye"></i></div>
               <h3>Visibilidad total</h3>
-              <p>Conoce el estado de cada operación en tiempo real, sin puntos ciegos.</p>
+              <p>Conoce el estado de cada operación en tiempo real.</p>
             </div>
             <div class="capability-item">
               <div class="capability-item__icon"><i class="bi bi-diagram-3"></i></div>
@@ -226,7 +187,7 @@
     </section>
 
     <!-- ===== Panel de control ===== -->
-    <section id="panel" class="section-block section-block--muted">
+    <section id="panel" class="section-block">
       <div class="container">
         <div class="row align-items-center gy-5">
 
@@ -257,7 +218,7 @@
     </section>
 
     <!-- ===== Preguntas frecuentes ===== -->
-    <section id="preguntas" class="section-block">
+    <section id="preguntas" class="section-block section-block--muted">
       <div class="container">
         <div class="section-heading-block reveal">
           <p class="eyebrow">Preguntas frecuentes</p>
@@ -318,7 +279,7 @@
     </section>
 
     <!-- ===== Cierre — CTA ===== -->
-    <section class="section-block section-block--muted">
+    <section class="section-block">
       <div class="container">
         <div class="closing-panel closing-panel--padlock reveal">
           <p class="eyebrow eyebrow--on-dark">Contáctanos</p>
@@ -357,7 +318,7 @@
           <div class="footer-social">
             <a href="https://www.facebook.com/share/1aCfFuRcXZ/?mibextid=wwXIfr" class="footer-social__icon" aria-label="Síguenos en Facebook" title="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
             <a href="https://www.instagram.com/padlock_sw/" class="footer-social__icon" aria-label="Síguenos en Instagram" title="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
-            <a href="#" class="footer-social__icon" aria-label="Síguenos en Tik Tok" title="Página en construcción"><i class="bi bi-tiktok"></i></a>
+            <a href="https://www.tiktok.com/@padlock_sw" class="footer-social__icon" aria-label="Síguenos en Tik Tok" title="Tik Tok" target="_blank" rel="noopener"><i class="bi bi-tiktok"></i></a>
             <a href="https://youtube.com/@padlock_sw" class="footer-social__icon" aria-label="Síguenos en Youtube" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
           </div>
         </div>

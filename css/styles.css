@@ -161,6 +161,10 @@ a { text-decoration: none; }
   margin-bottom: 1.1rem;
 }
 
+.section-title--sm {
+  font-size: 1.65rem;
+}
+
 .section-lead {
   font-size: var(--fs-lead);
   color: var(--color-text-muted);
@@ -1070,6 +1074,19 @@ a { text-decoration: none; }
   line-height: 1.6;
   margin: 0;
   z-index: 1;
+}
+
+/* Texto complementario dentro de una tarjeta */
+.benefit-tile p.benefit-tile__extra {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--color-border);
+  font-size: 0.85rem;
+}
+
+.benefit-tile p.benefit-tile__extra strong {
+  color: var(--color-ink);
+  font-weight: 600;
 }
 
 /* ============ CTA final — formulario de contacto ============ */
@@ -2237,6 +2254,11 @@ a.contact-card__row:hover {
   box-shadow: 0 0 0 3px rgba(231, 49, 137, 0.25);
 }
 
+.service-hero--ares .service-hero__logo {
+  height: 46px;
+  margin-bottom: 0.25rem;
+}
+
 .service-hero--ares::before {
   background-image: url('../imgs/icon_ares_color.webp');
 }
@@ -2353,6 +2375,50 @@ a.contact-card__row:hover {
     radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(135deg, #005A48 0%, #004A3B 55%, #003529 100%);
   background-size: 22px 22px, 100% 100%;
+}
+
+/* Hero en azul claro de marca (Gestión de dispositivos) */
+.service-hero--sky {
+  background-color: #0064A8;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(135deg, #0064A8 0%, #0079BD 45%, #07ACED 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+.service-hero--sky .service-hero__title span { color: var(--color-ink); }
+
+.service-hero--sky .service-hero__lead { color: rgba(255, 255, 255, 0.92); }
+
+.service-hero--sky .page-breadcrumb,
+.service-hero--sky .page-breadcrumb a { color: rgba(255, 255, 255, 0.85); }
+
+.service-hero--sky .page-breadcrumb span { color: var(--color-white); font-weight: 600; }
+
+.service-hero--sky .page-breadcrumb a:hover { color: var(--color-ink); }
+
+.service-hero--sky .service-hero__accent-bar {
+  background: var(--color-white);
+}
+
+.service-hero--sky .btn-cta {
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-primary);
+}
+
+.service-hero--sky .btn-cta:hover,
+.service-hero--sky .btn-cta:focus-visible {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.service-hero--sky .service-hero__actions .btn-cta-outline:hover,
+.service-hero--sky .service-hero__actions .btn-cta-outline:focus-visible {
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-primary);
 }
 
 .service-hero--padlock::before {

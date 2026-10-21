@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ares | Padlock</title>
-  <meta name="description" content="Ares es la plataforma de crédito de Padlock: centraliza clientes, solicitudes, motor de decisión, cartera y amortización, con control total y trazabilidad.">
+  <meta name="description" content="Ares es la plataforma de crédito de Padlock: consulta de centrales de riesgo y motor de decisión en un solo flujo, con control total y trazabilidad.">
 
   <link rel="icon" type="image/svg+xml" href="imgs/favicon.svg">
 
@@ -15,7 +15,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <link rel="stylesheet" href="css/styles.css?v=78">
+  <link rel="stylesheet" href="css/styles.css?v=82">
 </head>
 <body class="theme-ares">
 
@@ -89,10 +89,10 @@
             <img src="imgs/logo_ares_blanco.webp" alt="Ares" class="service-hero__logo">
             <div class="service-hero__accent-bar" aria-hidden="true"></div>
 
-            <h1 class="service-hero__title">La plataforma de crédito que <span>blinda</span> cada decisión de tu empresa</h1>
+            <h1 class="service-hero__title">Consulta el riesgo y <span>decide</span> cada crédito desde una sola plataforma</h1>
             <p class="service-hero__lead">
-              Centraliza la creación de clientes, solicitudes, seguimiento de créditos, amortización y
-              cálculo, con control total y trazabilidad en cada etapa del proceso.
+              Ares reúne la consulta a centrales de riesgo y el motor de decisión para que cada solicitud
+              se evalúe con información verificada y reglas claras, sin salir de la plataforma.
             </p>
 
             <div class="service-hero__actions">
@@ -106,9 +106,9 @@
           </div>
 
           <div class="col-lg-6">
-            <div class="service-hero__media placeholder-block" role="img" aria-label="Imagen — Panel Ares, vista previa">
+            <div class="service-hero__media placeholder-block" role="img" aria-label="Imagen — Panel de Ares con consulta de riesgo y decisión de crédito (vista previa)">
               <i class="bi bi-image"></i>
-              <span>Imagen — Panel Ares (vista previa)</span>
+              <span>Imagen — Panel Ares: consulta de riesgo + decisión (vista previa)</span>
             </div>
           </div>
 
@@ -121,143 +121,132 @@
       <div class="container">
         <div class="section-heading-block reveal">
           <p class="eyebrow">Cómo funciona</p>
-          <h2 class="section-title">Del registro al cobro, en tres pasos</h2>
+          <h2 class="section-title">De la solicitud a la decisión, en tres pasos</h2>
           <p class="section-lead mx-auto">
-            Ares acompaña cada crédito desde la creación del cliente hasta el cierre, con reglas
-            claras y visibilidad total sobre cada etapa.
+            Cada solicitud recorre el mismo camino, con la misma lógica y con trazabilidad en cada etapa.
           </p>
         </div>
 
         <div class="benefits-grid">
           <div class="benefit-tile reveal" data-reveal-delay="0">
             <span class="benefit-tile__number">01</span>
-            <div class="benefit-tile__icon"><i class="bi bi-person-plus"></i></div>
-            <h3>Registra al cliente</h3>
-            <p>Crea el perfil del cliente y centraliza su información desde la primera solicitud.</p>
-          </div>
-          <div class="benefit-tile reveal" data-reveal-delay="80">
-            <span class="benefit-tile__number">02</span>
-            <div class="benefit-tile__icon"><i class="bi bi-graph-up"></i></div>
-            <h3>Evalúa con el motor de decisión</h3>
-            <p>Ares analiza cada solicitud con reglas de riesgo claras y consistentes.</p>
-          </div>
-          <div class="benefit-tile reveal" data-reveal-delay="160">
-            <span class="benefit-tile__number">03</span>
-            <div class="benefit-tile__icon"><i class="bi bi-cash-coin"></i></div>
-            <h3>Administra y cobra</h3>
-            <p>Sigue la cartera, la amortización y el cálculo de cada crédito hasta su cierre.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Características ===== -->
-    <section id="caracteristicas" class="section-block section-block--muted">
-      <div class="container">
-        <div class="section-heading-block reveal">
-          <p class="eyebrow">Características</p>
-          <h2 class="section-title">Todo lo que Ares pone a tu favor</h2>
-          <p class="section-lead mx-auto">
-            Herramientas pensadas para equipos de crédito que necesitan precisión, no complicaciones.
-          </p>
-        </div>
-
-        <div class="features-grid">
-          <div class="benefit-tile reveal" data-reveal-delay="0">
-            <span class="benefit-tile__number">01</span>
-            <div class="benefit-tile__icon"><i class="bi bi-people"></i></div>
-            <h3>Gestión de clientes</h3>
-            <p>Centraliza la creación y el histórico de cada cliente en un solo lugar.</p>
+            <div class="benefit-tile__icon"><i class="bi bi-search"></i></div>
+            <h3>Consulta el historial crediticio</h3>
+            <p>Ares consulta la central de riesgo del cliente al recibir la solicitud.</p>
+            <p class="benefit-tile__extra"><strong>Consulta de central de riesgo:</strong> el reporte llega a la plataforma y queda guardado en el expediente del cliente.</p>
           </div>
           <div class="benefit-tile reveal" data-reveal-delay="80">
             <span class="benefit-tile__number">02</span>
             <div class="benefit-tile__icon"><i class="bi bi-diagram-3"></i></div>
-            <h3>Motor de decisión</h3>
-            <p>Aplica reglas de riesgo consistentes a cada solicitud de crédito.</p>
+            <h3>Aplica tus reglas de riesgo</h3>
+            <p>El motor cruza la información del cliente con las políticas de tu empresa.</p>
+            <p class="benefit-tile__extra"><strong>Motor de decisión:</strong> reglas configurables, iguales para todas las solicitudes.</p>
           </div>
           <div class="benefit-tile reveal" data-reveal-delay="160">
             <span class="benefit-tile__number">03</span>
-            <div class="benefit-tile__icon"><i class="bi bi-search"></i></div>
-            <h3>Consulta central de riesgo</h3>
-            <p>Verifica el historial crediticio antes de aprobar cualquier solicitud.</p>
-          </div>
-          <div class="benefit-tile reveal" data-reveal-delay="240">
-            <span class="benefit-tile__number">04</span>
-            <div class="benefit-tile__icon"><i class="bi bi-calculator"></i></div>
-            <h3>Cálculo y amortización</h3>
-            <p>Automatiza el cálculo de cuotas e intereses de principio a fin.</p>
+            <div class="benefit-tile__icon"><i class="bi bi-check2-circle"></i></div>
+            <h3>Decide y deja registro</h3>
+            <p>Obtén un resultado claro para aprobar, revisar o rechazar cada crédito.</p>
+            <p class="benefit-tile__extra"><strong>Trazabilidad:</strong> cada decisión queda registrada con los datos y las reglas que la sustentaron.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Seguridad y control ===== -->
-    <section id="seguridad" class="section-block">
+    <!-- ===== Beneficios (banda oscura) ===== -->
+    <section id="beneficios" class="section-block section-block--muted">
       <div class="container">
         <div class="partners-panel reveal">
-          <p class="eyebrow eyebrow--on-dark">Seguridad y control</p>
-          <h2 class="section-title">Cada decisión de crédito, respaldada por el mismo estándar de seguridad de Padlock</h2>
+          <p class="eyebrow eyebrow--on-dark">Beneficios</p>
+          <h2 class="section-title">Decisiones de crédito más consistentes y mejor sustentadas</h2>
           <p class="section-lead mx-auto">
-            La seguridad no es un extra: es la base sobre la que Ares evalúa y administra cada crédito.
+            Dos herramientas que trabajan juntas para que evalúes el riesgo con criterio, no con intuición.
           </p>
 
           <div class="capability-grid">
             <div class="capability-item">
-              <div class="capability-item__icon"><i class="bi bi-shield-lock"></i></div>
-              <h3>Datos protegidos</h3>
-              <p>La información financiera de cada cliente viaja y se almacena cifrada.</p>
+              <div class="capability-item__icon"><i class="bi bi-sliders"></i></div>
+              <h3>Criterio uniforme</h3>
+              <p>Las mismas reglas para todas las solicitudes, sin depender del analista de turno.</p>
             </div>
             <div class="capability-item">
-              <div class="capability-item__icon"><i class="bi bi-eye"></i></div>
+              <div class="capability-item__icon"><i class="bi bi-shield-check"></i></div>
+              <h3>Menos riesgo en tu cartera</h3>
+              <p>Verifica el historial crediticio antes de aprobar y evita decisiones a ciegas.</p>
+            </div>
+            <div class="capability-item">
+              <div class="capability-item__icon"><i class="bi bi-lightning-charge"></i></div>
+              <h3>Un solo flujo</h3>
+              <p>Consulta y decisión en la misma plataforma, sin pasar de un sistema a otro.</p>
+            </div>
+            <div class="capability-item">
+              <div class="capability-item__icon"><i class="bi bi-journal-check"></i></div>
               <h3>Trazabilidad total</h3>
-              <p>Sigue el estado de cada solicitud y cada pago, sin puntos ciegos.</p>
-            </div>
-            <div class="capability-item">
-              <div class="capability-item__icon"><i class="bi bi-diagram-3"></i></div>
-              <h3>Integración sin fricción</h3>
-              <p>Conecta Ares a tu operación actual sin cambiar tus procesos.</p>
-            </div>
-            <div class="capability-item">
-              <div class="capability-item__icon"><i class="bi bi-headset"></i></div>
-              <h3>Soporte experto</h3>
-              <p>Un equipo especializado te acompaña durante toda la implementación.</p>
+              <p>Cada decisión queda documentada y lista para auditoría.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Panel de control ===== -->
-    <section id="panel" class="section-block section-block--muted">
+    <!-- ===== Extra: las dos herramientas en detalle ===== -->
+    <section id="herramientas" class="section-block">
       <div class="container">
-        <div class="row align-items-center gy-5">
+        <div class="section-heading-block reveal">
+          <p class="eyebrow">Todo lo que necesitas en un mismo lugar</p>
+          <h2 class="section-title">Conoce a tu cliente y decide con tus propias reglas</h2>
+        </div>
 
+        <div class="row align-items-center gy-5 mb-5">
           <div class="col-lg-6 reveal">
-            <p class="eyebrow">Panel de control</p>
-            <h2 class="section-title">Todo el ciclo de crédito, en una sola pantalla</h2>
+            <p class="eyebrow">Consulta de central de riesgo</p>
+            <h3 class="section-title section-title--sm">Conoce a tu cliente antes de prestarle</h3>
             <p>
-              Desde el panel Ares, tu equipo ve, evalúa y administra cada solicitud sin depender de
-              hojas de cálculo ni procesos manuales.
+              Ares consulta el historial crediticio del solicitante y lo integra a su expediente, para que
+              tu equipo decida con información verificada y no con suposiciones.
             </p>
 
             <ul class="panel-checklist">
-              <li><i class="bi bi-check-circle-fill"></i>Estado de cada solicitud en tiempo real</li>
-              <li><i class="bi bi-check-circle-fill"></i>Alertas automáticas de riesgo</li>
-              <li><i class="bi bi-check-circle-fill"></i>Histórico exportable y auditable</li>
-              <li><i class="bi bi-check-circle-fill"></i>Roles y permisos por usuario</li>
+              <li><i class="bi bi-check-circle-fill"></i>Consulta directa desde la solicitud</li>
+              <li><i class="bi bi-check-circle-fill"></i>Reporte guardado en el expediente del cliente</li>
+              <li><i class="bi bi-check-circle-fill"></i>Información disponible para el equipo autorizado</li>
             </ul>
           </div>
 
           <div class="col-lg-6 reveal" data-reveal-delay="120">
-            <div class="panel-media placeholder-block" role="img" aria-label="Imagen — Dashboard de crédito Ares">
+            <div class="panel-media placeholder-block" role="img" aria-label="Imagen — Reporte de consulta de central de riesgo dentro de Ares">
               <i class="bi bi-image"></i>
-              <span>Imagen — Dashboard de crédito Ares</span>
+              <span>Imagen — Consulta de central de riesgo en Ares</span>
             </div>
           </div>
+        </div>
 
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6 reveal">
+            <p class="eyebrow">Motor de decisión</p>
+            <h3 class="section-title section-title--sm">Tus políticas de riesgo, aplicadas automáticamente</h3>
+            <p>
+              Define las reglas que tu empresa usa para aprobar crédito y deja que el motor las aplique a
+              cada solicitud de forma consistente, dentro del mismo flujo.
+            </p>
+
+            <ul class="panel-checklist">
+              <li><i class="bi bi-check-circle-fill"></i>Reglas configurables según tu política</li>
+              <li><i class="bi bi-check-circle-fill"></i>Resultado claro: aprobar, revisar o rechazar</li>
+              <li><i class="bi bi-check-circle-fill"></i>Decisiones registradas para auditoría</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-6 order-lg-first reveal" data-reveal-delay="120">
+            <div class="panel-media placeholder-block" role="img" aria-label="Imagen — Reglas y resultado del motor de decisión de Ares">
+              <i class="bi bi-image"></i>
+              <span>Imagen — Reglas y resultado del motor de decisión</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+
 
     <!-- ===== Preguntas frecuentes ===== -->
     <section id="preguntas" class="section-block">
@@ -271,51 +260,77 @@
           <div class="accordion-item">
             <h3 class="accordion-header">
               <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                ¿Qué información evalúa el motor de decisión de Ares?
+                ¿Qué es Ares?
               </button>
             </h3>
             <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#aresFaq">
               <div class="accordion-body">
-                Ares combina las reglas de riesgo que definas con la consulta central de riesgo, para
-                darte una evaluación consistente en cada solicitud.
+                Es la plataforma de crédito de Padlock. Centraliza la creación de clientes, las solicitudes, el
+                seguimiento, la amortización y el cálculo, e incluye la consulta a centrales de riesgo y el
+                motor de decisión.
               </div>
             </div>
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header">
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                ¿Cómo se protege la información financiera de mis clientes?
+                ¿Qué hace la consulta a central de riesgo?
               </button>
             </h3>
             <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#aresFaq">
               <div class="accordion-body">
-                Cada dato se cifra y se registra para auditoría, siguiendo los mismos estándares de
-                seguridad de Padlock.
+                Obtiene el historial crediticio del solicitante y lo guarda en su expediente, para que tu equipo
+                lo revise antes de decidir.
               </div>
             </div>
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header">
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                ¿Puedo personalizar las reglas de aprobación de crédito?
+                ¿Puedo personalizar las reglas del motor de decisión?
               </button>
             </h3>
             <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#aresFaq">
               <div class="accordion-body">
-                Sí. Ares se adapta a las políticas de riesgo propias de tu empresa, sin forzarte a un
-                modelo único.
+                Sí. El motor se adapta a las políticas de riesgo propias de tu empresa, sin forzarte a un modelo único.
               </div>
             </div>
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header">
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
-                ¿Ares calcula automáticamente la amortización?
+                ¿Necesito contratar la consulta y el motor por separado?
               </button>
             </h3>
             <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#aresFaq">
               <div class="accordion-body">
-                Sí, Ares automatiza el cálculo de cuotas, intereses y amortización de principio a fin.
+                Ambos servicios se manejan desde la misma plataforma. Un asesor de Padlock te ayuda a definir
+                qué necesita tu operación.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                ¿Cómo se protege la información financiera de mis clientes?
+              </button>
+            </h3>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#aresFaq">
+              <div class="accordion-body">
+                Cada dato se cifra y se registra para auditoría, siguiendo los mismos estándares de seguridad de Padlock.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                ¿Cómo puedo empezar?
+              </button>
+            </h3>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#aresFaq">
+              <div class="accordion-body">
+                Escríbenos por WhatsApp o déjanos tus datos en la sección de contacto. Un asesor de Padlock se
+                pondrá en contacto contigo para revisar tu operación.
               </div>
             </div>
           </div>
@@ -323,15 +338,14 @@
       </div>
     </section>
 
-    <!-- ===== Cierre — CTA ===== -->
+    <!-- ===== Cierre — Contáctanos ===== -->
     <section class="section-block section-block--muted">
       <div class="container">
         <div class="closing-panel closing-panel--ares reveal">
           <p class="eyebrow eyebrow--on-dark">Contáctanos</p>
-          <h2 class="section-title">¿Listo para blindar cada decisión de crédito?</h2>
+          <h2 class="section-title">¿Listo para decidir cada crédito con más criterio?</h2>
           <p class="section-lead mx-auto">
-            Cuéntale a nuestro equipo cómo gestionas hoy tu cartera y te mostraremos cómo Ares se
-            adapta a tu operación.
+            Cuéntale a nuestro equipo cómo evalúas hoy a tus clientes y te mostraremos cómo Ares se adapta a tu operación.
           </p>
 
           <div class="closing-panel__actions">
@@ -364,7 +378,7 @@
           <div class="footer-social">
             <a href="https://www.facebook.com/share/1aCfFuRcXZ/?mibextid=wwXIfr" class="footer-social__icon" aria-label="Síguenos en Facebook" title="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
             <a href="https://www.instagram.com/padlock_sw/" class="footer-social__icon" aria-label="Síguenos en Instagram" title="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
-            <a href="#" class="footer-social__icon" aria-label="Síguenos en Tik Tok" title="Página en construcción"><i class="bi bi-tiktok"></i></a>
+            <a href="https://www.tiktok.com/@padlock_sw" class="footer-social__icon" aria-label="Síguenos en Tik Tok" title="Tik Tok" target="_blank" rel="noopener"><i class="bi bi-tiktok"></i></a>
             <a href="https://youtube.com/@padlock_sw" class="footer-social__icon" aria-label="Síguenos en Youtube" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
           </div>
         </div>
