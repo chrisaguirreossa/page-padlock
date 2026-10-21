@@ -2259,6 +2259,40 @@ a.contact-card__row:hover {
   margin-bottom: 0.25rem;
 }
 
+/* Tema de color de Ares: morado oscuro de fondo, #E73189 en barras y acentos,
+   #0B0447 en los textos de color. El resto del texto se deja normal. */
+.theme-ares {
+  --color-primary: #0B0447;
+  --color-primary-mid: #0B0447;
+}
+
+/* Barras de las tarjetas: siempre #E73189 */
+.theme-ares .benefit-tile,
+.theme-ares .benefit-tile:nth-of-type(2n) {
+  border-top-color: var(--color-accent);
+}
+
+.service-hero--ares {
+  background-color: #1D0844;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, #1D0844 0%, #531A7A 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+.service-hero--ares .service-hero__accent-bar {
+  background: linear-gradient(90deg, #E73189, #E9553A);
+}
+
+.theme-ares .partners-panel,
+.theme-ares .closing-panel {
+  background-color: #1D0844;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, #1D0844 0%, #531A7A 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
 .service-hero--ares::before {
   background-image: url('../imgs/icon_ares_color.webp');
 }
@@ -2419,6 +2453,33 @@ a.contact-card__row:hover {
   background-color: var(--color-white);
   border-color: var(--color-white);
   color: var(--color-primary);
+}
+
+/* Banda de seguridad en azul claro de marca (misma familia del hero --sky) */
+.partners-panel--sky {
+  background-color: #0064A8;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(135deg, #0064A8 0%, #0079BD 50%, #047FC4 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+.partners-panel--sky .eyebrow--on-dark,
+.partners-panel--sky .capability-item__icon {
+  color: var(--color-white);
+}
+
+.partners-panel--sky .eyebrow::before {
+  background-color: var(--color-white);
+}
+
+.partners-panel--sky .capability-item__icon {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.partners-panel--sky .section-lead,
+.partners-panel--sky .capability-item p {
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .service-hero--padlock::before {
