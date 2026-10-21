@@ -1835,10 +1835,41 @@ a.contact-card__row:hover {
   margin-bottom: 2rem;
 }
 
+.service-hero__points {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.service-hero__points li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.service-hero__points i {
+  color: var(--color-accent);
+  font-size: 1.05rem;
+}
+
 .service-hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
+}
+
+.service-hero__actions .btn-cta-outline {
+  color: var(--color-white);
+}
+
+.service-hero__actions .btn-cta-outline:hover,
+.service-hero__actions .btn-cta-outline:focus-visible {
+  color: var(--color-primary);
 }
 
 .service-hero__media {
@@ -1852,6 +1883,35 @@ a.contact-card__row:hover {
 }
 
 .service-hero__media.placeholder-block i { color: rgba(255, 255, 255, 0.5); }
+
+/* Imagen con fondo transparente (no se recorta ni lleva caja) */
+.service-hero__figure {
+  display: block;
+  width: auto;
+  max-width: min(100%, 22rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (min-width: 992px) {
+  .service-hero__figure {
+    max-width: 100%;
+    max-height: 33rem;
+  }
+}
+
+/* Variante para imágenes horizontales: usa todo el ancho de la columna */
+.service-hero__figure--wide {
+  max-width: 100%;
+  max-height: none;
+}
+
+@media (min-width: 992px) {
+  .service-hero__figure--wide {
+    max-width: 100%;
+    max-height: none;
+  }
+}
 
 /* ============ Características (grid de 4) ============ */
 .features-grid {
@@ -1873,7 +1933,7 @@ a.contact-card__row:hover {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.75rem;
-  text-align: left;
+  text-align: center;
   margin-top: 0.5rem;
 }
 
@@ -1895,7 +1955,7 @@ a.contact-card__row:hover {
   align-items: center;
   justify-content: center;
   font-size: 1.4rem;
-  margin-bottom: 1rem;
+  margin: 0 auto 1rem;
 }
 
 .capability-item h3 {
@@ -1923,6 +1983,15 @@ a.contact-card__row:hover {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Imagen con fondo transparente dentro del panel (sin caja ni recorte) */
+.panel-figure {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
 }
 
 .panel-checklist {
@@ -2147,6 +2216,14 @@ a.contact-card__row:hover {
 /* =========================================================
    Página interna — Servicio: Ares (tema de color propio)
    ========================================================= */
+/* El footer es siempre el mismo: ignora el tema de color de cada página */
+.site-footer {
+  --color-primary: #003764;
+  --color-primary-mid: #0064A8;
+  --color-accent: #07ACED;
+  --color-accent-light: #E7F6FD;
+}
+
 .theme-ares {
   --color-accent: #E73189;
   --color-accent-light: #FCEAF3;
@@ -2175,6 +2252,109 @@ a.contact-card__row:hover {
 /* =========================================================
    Páginas internas de servicio genéricas (marca Padlock)
    ========================================================= */
+/* =========================================================
+   Página interna — Servicio: Paynix (tema verde de marca)
+   ========================================================= */
+.theme-paynix {
+  --color-primary: #004A3B;
+  --color-primary-mid: #00775C;
+  --color-accent: #0B9470;
+  --color-accent-light: #E4F6EF;
+  --color-bg-muted: #F2F8F5;
+  --paynix-lime: #70E459;
+  --paynix-ink: #003D31;
+}
+
+/* CTA: verde lima de marca con texto verde oscuro (contraste ≥ 7:1) */
+.theme-paynix .btn-cta {
+  background-color: var(--paynix-lime);
+  border-color: var(--paynix-lime);
+  color: var(--paynix-ink);
+}
+
+.theme-paynix .btn-cta:hover,
+.theme-paynix .btn-cta:focus-visible {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.theme-paynix .service-faq .accordion-button:focus {
+  box-shadow: 0 0 0 3px rgba(11, 148, 112, 0.28);
+}
+
+/* Acentos sobre fondos oscuros: lima de marca */
+.theme-paynix .eyebrow--on-dark,
+.theme-paynix .closing-panel .eyebrow,
+.theme-paynix .capability-item__icon,
+.theme-paynix .service-hero .page-breadcrumb a:hover {
+  color: var(--paynix-lime);
+}
+
+.theme-paynix .service-hero__title span { color: var(--paynix-lime); }
+
+/* Lima de marca como acento decorativo sobre fondos claros */
+.theme-paynix .eyebrow::before {
+  background-color: var(--paynix-lime);
+}
+
+/* Tarjetas: barra superior en un verde intermedio entre el lima y el verde del hero; el resto en verdes sobrios */
+.theme-paynix .benefit-tile,
+.theme-paynix .benefit-tile:nth-of-type(2n) {
+  border-top: 3px solid #38A556;
+}
+
+.theme-paynix .benefit-tile__number {
+  color: rgba(0, 74, 59, 0.06);
+}
+
+.theme-paynix .benefit-tile__icon {
+  background-color: var(--color-accent-light);
+  color: var(--color-primary);
+}
+
+.theme-paynix .panel-checklist i {
+  color: var(--paynix-lime);
+  border-radius: 50%;
+  line-height: 1;
+  background: radial-gradient(circle, var(--color-primary) 58%, transparent 60%);
+}
+
+.theme-paynix .service-faq .accordion-button:not(.collapsed) {
+  box-shadow: inset 4px 0 0 var(--paynix-lime);
+}
+
+.theme-paynix .service-faq .accordion-button:not(.collapsed):focus {
+  box-shadow: inset 4px 0 0 var(--paynix-lime), 0 0 0 3px rgba(11, 148, 112, 0.28);
+}
+
+/* Hero y paneles oscuros en verde */
+.service-hero--paynix {
+  background-color: #006652;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(135deg, #007560 0%, #006652 45%, #004A3B 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+.service-hero--paynix .service-hero__lead { color: rgba(255, 255, 255, 0.85); }
+
+.service-hero--paynix .btn-cta:hover,
+.service-hero--paynix .btn-cta:focus-visible {
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--paynix-ink);
+}
+
+.theme-paynix .partners-panel,
+.theme-paynix .closing-panel {
+  background-color: #004A3B;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, #005A48 0%, #004A3B 55%, #003529 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
 .service-hero--padlock::before {
   background-image: url('../imgs/icon_padlock.webp');
 }
