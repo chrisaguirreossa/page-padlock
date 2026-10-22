@@ -15,9 +15,9 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <link rel="stylesheet" href="css/styles.css?v=89">
+  <link rel="stylesheet" href="css/styles.css?v=95">
 </head>
-<body>
+<body class="theme-financieras">
 
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
@@ -35,13 +35,13 @@
             <li class="nav-item-dropdown">
               <a href="servicios.html" class="nav-link-custom" aria-haspopup="true">Servicios <i class="bi bi-chevron-down" aria-hidden="true"></i></a>
               <ul class="nav-dropdown" aria-label="Servicios">
-                <li><a href="gestion-dispositivos.html">Gestión de dispositivos</a></li>
+                <li><a href="gestion-dispositivos.html">Gestión de dispositivos (DataPadlock)</a></li>
                 <li><a href="paynix.html">Pasarela de pagos (Paynix)</a></li>
                 <li><a href="licencias.html">Licencias de bloqueo y desbloqueo</a></li>
                 <li><a href="financieras.html">Creación de financieras</a></li>
                 <li><a href="cartera.html">Administración de cartera</a></li>
-                <li><a href="ares.html">Motor de decisión</a></li>
-                <li><a href="ares.html">Consulta central de riesgo</a></li>
+                <li><a href="ares.html#consulta-riesgo">Consulta central de riesgo (Ares)</a></li>
+                <li><a href="ares.html#motor-decision">Motor de decisión (Ares)</a></li>
                 <li class="nav-dropdown__all"><a href="servicios.html">Ver todos los servicios</a></li>
               </ul>
             </li>
@@ -82,13 +82,13 @@
           </button>
         </div>
         <ul id="menuServicios" class="collapse site-menu__sub list-unstyled">
-          <li><a href="gestion-dispositivos.html" class="site-menu__subitem">Gestión de dispositivos</a></li>
+          <li><a href="gestion-dispositivos.html" class="site-menu__subitem">Gestión de dispositivos (DataPadlock)</a></li>
           <li><a href="paynix.html" class="site-menu__subitem">Pasarela de pagos (Paynix)</a></li>
           <li><a href="licencias.html" class="site-menu__subitem">Licencias de bloqueo y desbloqueo</a></li>
           <li><a href="financieras.html" class="site-menu__subitem">Creación de financieras</a></li>
           <li><a href="cartera.html" class="site-menu__subitem">Administración de cartera</a></li>
-          <li><a href="ares.html" class="site-menu__subitem">Motor de decisión</a></li>
-          <li><a href="ares.html" class="site-menu__subitem">Consulta central de riesgo</a></li>
+          <li><a href="ares.html#consulta-riesgo" class="site-menu__subitem">Consulta central de riesgo (Ares)</a></li>
+          <li><a href="ares.html#motor-decision" class="site-menu__subitem">Motor de decisión (Ares)</a></li>
           <li><a href="servicios.html" class="site-menu__subitem site-menu__subitem--all">Ver todos los servicios</a></li>
         </ul>
       </li>
@@ -102,7 +102,7 @@
   <main id="main">
 
     <!-- ===== Hero del servicio ===== -->
-    <header class="service-hero service-hero--padlock">
+    <header class="service-hero service-hero--padlock service-hero--mono">
       <div class="container">
         <div class="row align-items-center gy-5">
 
@@ -134,10 +134,8 @@
           </div>
 
           <div class="col-lg-6">
-            <div class="service-hero__media placeholder-block" role="img" aria-label="Imagen — Creación de financieras (vista previa)">
-              <i class="bi bi-image"></i>
-              <span>Imagen — Creación de financieras (vista previa)</span>
-            </div>
+            <img src="imgs/img_financiera_hero.webp" class="service-hero__figure service-hero__figure--wide" width="1536" height="1024"
+                 alt="Emprendedor frente a un edificio con el letrero Tu propia financiera, junto a monedas y un documento aprobado">
           </div>
 
         </div>
@@ -161,65 +159,28 @@
             <div class="benefit-tile__icon"><i class="bi bi-lightbulb"></i></div>
             <h3>Define tu modelo</h3>
             <p>Definimos contigo el alcance y la estructura de tu financiera.</p>
+            <p class="benefit-tile__extra"><strong>Estructura propia:</strong> Tu financiera, con identidad y operación independientes.</p>
           </div>
           <div class="benefit-tile reveal" data-reveal-delay="80">
             <span class="benefit-tile__number">02</span>
             <div class="benefit-tile__icon"><i class="bi bi-building"></i></div>
             <h3>Estructura y configura</h3>
             <p>Montamos los procesos y herramientas necesarios para operar.</p>
+            <p class="benefit-tile__extra"><strong>Procesos listos:</strong> Flujos y herramientas preparados para empezar a operar.</p>
           </div>
           <div class="benefit-tile reveal" data-reveal-delay="160">
             <span class="benefit-tile__number">03</span>
             <div class="benefit-tile__icon"><i class="bi bi-rocket-takeoff"></i></div>
             <h3>Opera con independencia</h3>
             <p>Inicia tu operación apoyado por Paynix, Ares y nuestro equipo.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Características ===== -->
-    <section id="caracteristicas" class="section-block section-block--muted">
-      <div class="container">
-        <div class="section-heading-block reveal">
-          <p class="eyebrow">Características</p>
-          <h2 class="section-title">Todo lo que la creación de financieras pone a tu favor</h2>
-          <p class="section-lead mx-auto">
-            Una base sólida para empresas que quieren operar con negocio propio.
-          </p>
-        </div>
-
-        <div class="features-grid">
-          <div class="benefit-tile reveal" data-reveal-delay="0">
-            <span class="benefit-tile__number">01</span>
-            <div class="benefit-tile__icon"><i class="bi bi-bank2"></i></div>
-            <h3>Estructura propia</h3>
-            <p>Tu financiera, con identidad y operación independientes.</p>
-          </div>
-          <div class="benefit-tile reveal" data-reveal-delay="80">
-            <span class="benefit-tile__number">02</span>
-            <div class="benefit-tile__icon"><i class="bi bi-gear-wide-connected"></i></div>
-            <h3>Procesos listos</h3>
-            <p>Flujos y herramientas preparados para empezar a operar.</p>
-          </div>
-          <div class="benefit-tile reveal" data-reveal-delay="160">
-            <span class="benefit-tile__number">03</span>
-            <div class="benefit-tile__icon"><i class="bi bi-people"></i></div>
-            <h3>Acompañamiento experto</h3>
-            <p>Un equipo especializado a tu lado durante el arranque.</p>
-          </div>
-          <div class="benefit-tile reveal" data-reveal-delay="240">
-            <span class="benefit-tile__number">04</span>
-            <div class="benefit-tile__icon"><i class="bi bi-diagram-3"></i></div>
-            <h3>Ecosistema integrado</h3>
-            <p>Conecta tu financiera con Paynix y Ares desde el primer día.</p>
+            <p class="benefit-tile__extra"><strong>Acompañamiento y ecosistema:</strong> Un equipo especializado a tu lado, con Paynix y Ares conectados desde el primer día.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===== Seguridad y control ===== -->
-    <section id="seguridad" class="section-block">
+    <section id="seguridad" class="section-block section-block--muted">
       <div class="container">
         <div class="partners-panel reveal">
           <p class="eyebrow eyebrow--on-dark">Seguridad y control</p>
@@ -255,7 +216,7 @@
     </section>
 
     <!-- ===== Panel de control ===== -->
-    <section id="panel" class="section-block section-block--muted">
+    <section id="panel" class="section-block">
       <div class="container">
         <div class="row align-items-center gy-5">
 
@@ -275,10 +236,8 @@
           </div>
 
           <div class="col-lg-6 reveal" data-reveal-delay="120">
-            <div class="panel-media placeholder-block" role="img" aria-label="Imagen — Ecosistema de tu financiera">
-              <i class="bi bi-image"></i>
-              <span>Imagen — Ecosistema de tu financiera</span>
-            </div>
+            <img src="imgs/img_financiera2.webp" class="service-hero__figure service-hero__figure--wide" width="1222" height="815" loading="lazy"
+                 alt="Ecosistema de tu financiera: Ares en el monitor, Data Padlock en la laptop, Paynix y el mensaje de dispositivo bloqueado en los celulares">
           </div>
 
         </div>
@@ -286,7 +245,7 @@
     </section>
 
     <!-- ===== Preguntas frecuentes ===== -->
-    <section id="preguntas" class="section-block">
+    <section id="preguntas" class="section-block section-block--muted">
       <div class="container">
         <div class="section-heading-block reveal">
           <p class="eyebrow">Preguntas frecuentes</p>
@@ -347,7 +306,7 @@
     </section>
 
     <!-- ===== Cierre — CTA ===== -->
-    <section class="section-block section-block--muted">
+    <section class="section-block">
       <div class="container">
         <div class="closing-panel closing-panel--padlock reveal">
           <p class="eyebrow eyebrow--on-dark">Contáctanos</p>

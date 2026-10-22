@@ -2306,6 +2306,12 @@ a.contact-card__row:hover {
   }
 }
 
+/* Checklist de las tarjetas de servicio: ítems más juntos y aire antes del botón */
+.pillar-card .panel-checklist {
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
 .pillar-card__bar {
   position: relative;
   z-index: 2;
@@ -2375,6 +2381,10 @@ a.contact-card__row:hover {
   --color-primary-mid: #0064A8;
   --color-accent: #07ACED;
   --color-accent-light: #E7F6FD;
+  --color-ink: #0F2138;
+  --color-text-muted: #56697C;
+  --color-border: #DCE3EA;
+  --color-bg-muted: #F3F6F9;
 }
 
 .theme-ares {
@@ -2529,6 +2539,15 @@ a.contact-card__row:hover {
   background-size: 22px 22px, 100% 100%;
 }
 
+.service-hero--paynix .service-hero__logo {
+  height: 46px;
+  margin-bottom: 0.25rem;
+}
+
+.service-hero--paynix .service-hero__accent-bar {
+  background: linear-gradient(90deg, #70E459, #0FAB84);
+}
+
 .service-hero--paynix .service-hero__lead { color: rgba(255, 255, 255, 0.85); }
 
 .service-hero--paynix .btn-cta:hover,
@@ -2616,6 +2635,69 @@ a.contact-card__row:hover {
 .partners-panel--sky .section-lead,
 .partners-panel--sky .capability-item p {
   color: rgba(255, 255, 255, 0.95);
+}
+
+/* =========================================================
+   Página interna — Creación de financieras
+   Gama grafito (base #161616) + azul de Padlock como acento
+   Grafito: 900 #161616 · 700 #2E2E2E · 600 #444444 · 500 #5C5C5C
+            300 #BDBDBD · 200 #E0E0E0 · 100 #F4F4F4
+   Azul:    medio #0064A8 · claro #07ACED
+   ========================================================= */
+.theme-financieras {
+  --color-ink: #161616;
+  --color-primary: #161616;
+  --color-primary-mid: #0064A8;
+  --color-accent: #07ACED;
+  --color-accent-light: #EDEDED;
+  --color-bg-muted: #F4F4F4;
+  --color-border: #E0E0E0;
+  --color-text-muted: #5C5C5C;
+}
+
+/* Íconos de las tarjetas: azul medio sobre caja gris claro */
+.theme-financieras .benefit-tile__icon {
+  color: #0064A8;
+}
+
+/* Pregunta abierta: franja azul claro */
+.theme-financieras .service-faq .accordion-button:not(.collapsed) {
+  box-shadow: inset 4px 0 0 var(--color-accent);
+}
+
+.theme-financieras .service-faq .accordion-button:not(.collapsed):focus {
+  box-shadow: inset 4px 0 0 var(--color-accent), 0 0 0 3px rgba(7, 172, 237, 0.25);
+}
+
+/* Hero y paneles oscuros en grafito */
+.service-hero--mono {
+  background-color: #161616;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(135deg, #161616 0%, #2E2E2E 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+.service-hero--mono .service-hero__lead { color: rgba(255, 255, 255, 0.82); }
+
+.theme-financieras .partners-panel,
+.theme-financieras .closing-panel {
+  background-color: #161616;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(135deg, #161616 0%, #2E2E2E 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+/* Sobre fondo grafito el hover del botón pasa a blanco (no a grafito) */
+.service-hero--mono .btn-cta:hover,
+.service-hero--mono .btn-cta:focus-visible,
+.theme-financieras .partners-panel .btn-cta:hover,
+.theme-financieras .closing-panel .btn-cta:hover,
+.theme-financieras .closing-panel .btn-cta:focus-visible {
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+  color: #161616;
 }
 
 .service-hero--padlock::before {
