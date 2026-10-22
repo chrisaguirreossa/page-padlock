@@ -349,6 +349,88 @@ a { text-decoration: none; }
   width: 100%;
 }
 
+/* ---- Desplegable de Servicios (escritorio) ---- */
+.nav-item-dropdown {
+  position: relative;
+}
+
+.nav-item-dropdown > .nav-link-custom i {
+  font-size: 0.68rem;
+  margin-left: 0.25rem;
+  transition: transform 0.2s ease;
+}
+
+.nav-item-dropdown:hover > .nav-link-custom i,
+.nav-item-dropdown:focus-within > .nav-link-custom i {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 2.35rem); /* queda por debajo de la barra del menú */
+  left: 50%;
+  transform: translate(-50%, 6px);
+  min-width: 232px;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  /* Pequeña demora al cerrar: perdona que el cursor se salga un instante */
+  transition: opacity 0.16s ease 0.12s, transform 0.16s ease 0.12s, visibility 0s linear 0.28s;
+  z-index: 1040;
+}
+
+/* Puente invisible: evita que el menú se cierre al bajar el cursor */
+.nav-dropdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2.5rem;
+  height: 2.5rem;
+}
+
+.nav-item-dropdown:hover > .nav-dropdown,
+.nav-item-dropdown:focus-within > .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-dropdown a:hover,
+.nav-dropdown a:focus-visible {
+  background-color: var(--color-accent-light);
+  color: var(--color-primary);
+}
+
+.nav-dropdown__all {
+  margin-top: 0.3rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.nav-dropdown__all a {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
 .navbar-toggler {
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -423,6 +505,60 @@ a { text-decoration: none; }
 .site-menu__item:focus-visible {
   background-color: var(--color-accent-light);
   color: var(--color-primary);
+}
+
+/* ---- Submenú de Servicios (menú móvil) ---- */
+.site-menu__split {
+  display: flex;
+  align-items: center;
+}
+
+.site-menu__split .site-menu__item {
+  flex: 1;
+}
+
+.site-menu__toggle {
+  background: none;
+  border: none;
+  color: var(--color-ink);
+  padding: 0.85rem 0.9rem;
+  border-radius: var(--radius-sm);
+  line-height: 1;
+}
+
+.site-menu__toggle i {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.site-menu__toggle:not(.collapsed) i {
+  transform: rotate(180deg);
+}
+
+.site-menu__sub {
+  margin: 0.15rem 0 0.35rem 1.35rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--color-accent-light);
+}
+
+.site-menu__subitem {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.site-menu__subitem:hover,
+.site-menu__subitem:focus-visible {
+  background-color: var(--color-accent-light);
+  color: var(--color-primary);
+}
+
+.site-menu__subitem--all {
+  font-weight: 600;
 }
 
 /* ============ Placeholders de imagen / logo ============ */
