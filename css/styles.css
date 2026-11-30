@@ -2748,3 +2748,67 @@ a.contact-card__row:hover {
   pointer-events: none;
 }
 
+
+/* =========================================================
+   Textos de párrafo justificados
+   Solo los párrafos largos que estaban alineados a un lado.
+   Los textos centrados, los títulos, los botones, las listas
+   cortas y el footer no cambian. Las palabras no se cortan
+   con guion: si una palabra no cabe, pasa a la línea siguiente.
+   ========================================================= */
+.section-text,
+.section-lead:not(.mx-auto),
+.service-hero__lead,
+.hero-slide__lead,
+.page-header__lead,
+.cta-final__text,
+.benefit-featured__text,
+.service-card p,
+.timeline-item__content p,
+.benefit-tile p,
+.accordion-body,
+.col-lg-5.reveal > p:not(.eyebrow),
+.col-lg-6.reveal > p:not(.eyebrow),
+.col-lg-6 > p:not(.eyebrow),
+.col-lg-7 > p:not(.eyebrow) {
+  text-align: justify;
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Los textos centrados de los encabezados de sección se mantienen centrados */
+.section-heading-block p,
+.section-heading-block .section-lead {
+  text-align: center;
+  hyphens: manual;
+}
+
+/* El eyebrow (etiqueta corta) nunca se justifica */
+.eyebrow {
+  text-align: left;
+  hyphens: manual;
+}
+
+/* Texto alineado a la derecha (tarjetas de servicios en escritorio):
+   se justifica y la última línea queda a la derecha */
+@media (min-width: 992px) {
+  .pillar-content--right .section-text {
+    text-align: justify;
+    text-align-last: right;
+  }
+}
+
+/* Servicios (móvil): la etiqueta y el título de cada tarjeta van centrados */
+@media (max-width: 991.98px) {
+  .pillar-card .eyebrow {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .pillar-card .section-title {
+    text-align: center;
+  }
+}
